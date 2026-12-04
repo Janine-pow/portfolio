@@ -1,0 +1,77 @@
+@import "./style.css";
+
+/* Only for archive.html. */
+.lead { margin-top: 6px; }
+
+/* Core users */
+.personas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+.persona { text-align: center; background: var(--cream); border: 2px solid var(--ink); border-radius: var(--radius); padding: 26px 16px 22px; }
+.persona img { width: 120px; border-radius: 50%; margin: 0 auto 16px; border: 2px solid var(--ink); background: #fff; }
+.persona h4 { font: 400 1.6rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.persona p { font: 600 .74rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-top: 6px; }
+
+/* User journey: the whiteboard, then the flow it became */
+.flow { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr; align-items: stretch; }
+.flow .step {
+  background: var(--night); color: var(--cream); border-radius: 10px; min-height: 104px; padding: 16px 18px;
+  font: 400 1.2rem/1.15 var(--display); text-transform: uppercase; letter-spacing: .02em;
+}
+.flow .step svg { width: 26px; height: 26px; margin-bottom: 12px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.flow .step.optional { background: transparent; color: var(--ink); border: 2px dashed var(--ink); }
+.flow .step.optional svg { stroke: var(--magenta-ink); }
+.flow .arrow { align-self: center; height: 3px; margin: 0 8px; background: var(--magenta); position: relative; }
+.flow .arrow::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border: solid var(--magenta); border-width: 3px 3px 0 0; transform: rotate(45deg); }
+
+/* Usability issues */
+.issues ol { list-style: none; margin: 0; counter-reset: issue; }
+.issues li { counter-increment: issue; position: relative; padding: 0 0 18px 60px; }
+.issues li + li { padding-top: 18px; border-top: 1px dashed var(--line-light); }
+.issues li:last-child { padding-bottom: 0; }
+.issues li::before {
+  content: counter(issue); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--ink); color: var(--sun); font: 1.3rem/40px var(--display); text-align: center;
+}
+.issues li + li::before { top: 18px; }
+.issues .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin-bottom: 6px; }
+.issues h5 { font: 400 1.4rem/1.15 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.issues .rule { font: 600 .7rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--cream); }
+.issues li p { max-width: 720px; }
+
+/* Prototype screens: screenshot left, what it shows right */
+.screens { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 28px 32px; margin-top: 48px; align-items: center; }
+.screens .panel { margin: 0; box-shadow: 6px 6px 0 var(--ink); }
+.screens .panel img { width: 100%; }
+.screens .note { border-left: 4px solid var(--teal); padding-left: 18px; font-size: 1.02rem; }
+.screens .note p + p { margin-top: 1em; }
+
+/* Usability test */
+.results { margin-top: 40px; }
+.results .lbl { margin-bottom: 14px; color: var(--cream); }
+
+/* Reflections */
+.learned { margin-bottom: 14px; }
+.learned-list { max-width: 640px; font-size: 1.08rem; }
+
+@media (max-width: 980px) {
+  .flow { grid-template-columns: 1fr 36px 1fr 36px 1fr; row-gap: 16px; }
+  .flow .step.optional { grid-column: 1 / -1; min-height: 0; }
+  .flow .spacer { display: none; }
+}
+@media (max-width: 760px) {
+  .personas { grid-template-columns: 1fr; gap: 12px; }
+  .persona { display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-items: center; text-align: left; padding: 14px 16px; }
+  .persona img { width: 72px; margin: 0; grid-row: span 2; }
+  .persona h4 { align-self: end; }
+  .persona p { align-self: start; margin-top: 2px; }
+  .flow { grid-template-columns: 1fr; row-gap: 0; }
+  .flow .step { min-height: 0; display: flex; align-items: center; gap: 12px; }
+  .flow .step svg { margin: 0; flex: none; }
+  .flow .arrow { width: 3px; height: 26px; justify-self: center; margin: 4px 0; }
+  .flow .arrow::after { right: -4px; top: auto; bottom: 0; transform: rotate(135deg); }
+  .flow .step.optional { margin-top: 16px; }
+  .issues li { padding-left: 0; }
+  .issues li::before { position: static; display: block; margin-bottom: 10px; }
+  .screens { grid-template-columns: 1fr; gap: 14px; }
+  .screens .note { margin-bottom: 22px; }
+  .screens .panel { box-shadow: 5px 5px 0 var(--ink); }
+}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Designing a Release Management Experience for Automotive Developers – Janine Bauer</title>
+  <meta name="theme-color" content="#170b2b">
+  <link rel="icon" href="./src/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/release.css">
+</head>
+<body class="case case-release" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">Janine</span><span class="brand-script">Portfolio</span></a>
+    <nav aria-label="Navigation"><a class="back" href="index.html#projects">Back</a></nav>
+  </header>
+
+  <header class="case-hero">
+    <div class="case-hero-main">
+      <div class="case-art" aria-hidden="true"></div>
+      <div class="wrap case-hero-in">
+        <p class="case-kicker" aria-hidden="true">Case study</p>
+        <h1>Designing a Release Management Experience for Automotive Developers</h1>
+        <ul class="chips"><li>UX Strategy</li><li>Branding</li><li>Workflow Design</li></ul>
+      </div>
+    </div>
+    <div class="meta-strip">
+      <div class="wrap">
+        <dl class="meta">
+          <div><dt>Industry</dt><dd>Automotive</dd></div>
+          <div><dt>Year</dt><dd>2024</dd></div>
+          <div><dt>Role</dt><dd>UX Lead</dd></div>
+          <div><dt>My Team</dt><dd>UXR (at start)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band light">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no" aria-hidden="true">01</p>
+          <h2>Background &amp; <em>Goals</em></h2>
+        </header>
+        <div class="cols">
+          <div>
+            <p class="prose">Automotive developers relied on several disconnected tools to understand software release readiness. Finding the right information was slow, inconsistent, and often required switching between multiple systems. As a result, release decisions took longer and confidence in the process was low.</p>
+            <p class="prose">The goal was to resolve this inefficiency by providing developers with quick, reliable access to consolidated test information. By redesigning the dashboard to feature a "maturity overview," the project aimed to cut failure analysis time by 60%, boost developer confidence, and ultimately accelerate release cycles.</p>
+          </div>
+          <div class="panel pop on-sand deliverables">
+            <h3 class="panel-title">Deliverables</h3>
+            <div class="panel-body">
+              <ul class="ticks">
+                <li>Desk Research: Competitor and design analysis</li>
+                <li>Branding: Logo and moodboard creation</li>
+                <li>Architecture: User journey and information architecture mapping</li>
+                <li>Design &amp; handover: Prototyping and MVP shaping</li>
+                <li>Validation: Usability studies</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band sand">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no" aria-hidden="true">02</p>
+          <h2>Analysis</h2>
+        </header>
+        <p class="prose">To identify where developers lost time, we conducted six usability studies and user journey workshops. This research defined two key personas, mapped pain points, and designed a streamlined "to-be" user journey.</p>
+        <p class="methods">Usability study <span>✧</span> Personas <span>✧</span> User journey map</p>
+
+        <div class="panel pop">
+          <h4 class="panel-title">Discovered different perspectives</h4>
+          <div class="panel-body personas">
+            <div class="persona persona-ingo">
+              <div class="persona-head">
+                <p class="bubble"><span>At which status<br>is my software<br>project?</span></p>
+                <img src="./src/img/release/avatar-ingo.webp" alt="Avatar of Ingo Gill: a man with short curly hair, dark glasses and a pink jacket" width="130" height="141" loading="lazy">
+              </div>
+              <p class="persona-name">Ingo Gill</p>
+              <p class="persona-text">An experienced developer who primarily needs an overview to quickly assess release readiness</p>
+            </div>
+            <div class="persona persona-priya">
+              <div class="persona-head">
+                <img src="./src/img/release/avatar-priya.webp" alt="Avatar of Priya Kapoor: a smiling woman with a dark bob and a black shirt" width="136" height="147" loading="lazy">
+                <p class="bubble"><span>Are all checks<br>running<br>through?</span></p>
+              </div>
+              <p class="persona-name">Priya Kapoor</p>
+              <p class="persona-text">A less experienced developer who frequently checks details to grasp what's happening</p>
+            </div>
+          </div>
+
+          <h4 class="panel-title mid">Key Insights</h4>
+          <div class="panel-body grid-3 insights">
+            <div class="tile"><h4>Information Accessibility</h4><p>Users find it frustrating to have to click through multiple links to find the failure cause, which makes navigation time-consuming.</p></div>
+            <div class="tile"><h4>Interface Navigation Challenges</h4><p>Users struggle navigating between different interfaces, causing delays and a lack of familiarity, leading to frustration.</p></div>
+            <div class="tile"><h4>Maturity Status Uncertainty</h4><p>Users lack transparency about the maturity of the software, making it difficult to determine whether it is ready for release to customers.</p></div>
+          </div>
+        </div>
+
+        <figure class="panel pop">
+          <h4 class="panel-title">Complexity of the User Journey</h4>
+          <div class="panel-body">
+            <img src="./src/img/release/user-journey.webp" alt="Whiteboard of the user journey: a swimlane diagram with many process steps, decisions, connecting lines and sticky notes" width="887" height="365" loading="lazy">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band light">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no" aria-hidden="true">03</p>
+          <h2>Design &amp; <em>Prototyping</em></h2>
+        </header>
+        <p class="prose">Based on our user research, I redesigned the workflow to show release readiness at a glance through a simplified information architecture and a fast, intuitive prototype built into existing CI/CD tools. To unite this experience, I also designed the "Release Pulse" brand and logo to represent the heartbeat of the code.</p>
+        <p class="methods">Information architecture <span>✧</span> Logo design <span>✧</span> Prototype</p>
+
+        <figure class="panel pop ia">
+          <h4 class="panel-title">Simplified Information Architecture</h4>
+          <div class="panel-body">
+            <img src="./src/img/release/information-architecture.webp" alt="Tree diagram of the simplified information architecture: Home at the top, six areas below it, and the repository branch leading through maturity to CD checks, CI checks and release" width="629" height="333" loading="lazy">
+          </div>
+        </figure>
+
+        <div class="panel pop brand-board">
+          <div class="brand-col">
+            <div class="logo-panel">
+              <div class="logo-tile">
+                <img src="./src/img/release/logo-release-pulse.webp" alt="Release Pulse logo: a blue faceted heart above the name Release Pulse" width="114" height="110" loading="lazy">
+              </div>
+            </div>
+            <div class="logo-pair">
+              <div class="on-dark"><img src="./src/img/release/logo-heart-dark.webp" alt="The blue heart logo on a dark background" width="105" height="94" loading="lazy"></div>
+              <div><img src="./src/img/release/logo-heart-light.webp" alt="The blue heart logo on a white background" width="105" height="94" loading="lazy"></div>
+            </div>
+          </div>
+          <div class="brand-col shots">
+            <img src="./src/img/release/ui-header-dark.webp" alt="Application header in dark mode with the heart logo, Repository, a search field and icons; the content area is empty" width="499" height="236" loading="lazy">
+            <img src="./src/img/release/ui-header-light.webp" alt="The same application header in light mode; the content area is empty" width="499" height="247" loading="lazy">
+          </div>
+        </div>
+
+        <div class="panel pop banner">
+          <div class="banner-text">
+            <img src="./src/img/release/logo-release-wave.webp" alt="release wave" width="88" height="42" loading="lazy">
+            <h4>Where code flows,<br>maturity grows</h4>
+            <p>Continuous integration and delivery for busy development teams, empowering faster, smarter releases.</p>
+          </div>
+          <img src="./src/img/release/hero-illustration.webp" alt="Illustration: a small laptop with a terminal prompt, a large laptop showing the release wave dashboard with a magnified card “Continuous Delivery CD” (maturity, deploy passed, 15/20 dependencies, 5 unreleased packages), and a car" width="688" height="457" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no" aria-hidden="true">04</p>
+          <h2>Key <em>insights</em></h2>
+        </header>
+        <div class="cols insight-cols">
+          <div>
+            <p class="prose">In live usability testing, participants confirmed that the <strong>maturity overview was the standout improvement</strong>. Beyond that, a measurable efficiency gain emerged:</p>
+            <ul class="ticks list">
+              <li>Identifying failure causes took ~75 seconds with the old tool.</li>
+              <li>With Release Pulse, the same task took just ~30 seconds.</li>
+            </ul>
+            <p class="prose">That's a <strong>60% faster</strong> resolution time, giving developers <strong>more confidence and speeding up release decisions</strong>.</p>
+            <p class="methods">Usability testing</p>
+          </div>
+
+          <div class="panel pop chart">
+            <h4 class="panel-title">Find the failure cause</h4>
+            <div class="panel-body">
+              <p class="big">60% faster</p>
+              <div class="plot" role="img" aria-label="Bar chart: old tool 75 seconds, new tool 30 seconds, on a scale from 0 to 120 seconds">
+                <div class="bars"><div class="bar old"><i></i></div><div class="bar new"><i></i></div></div>
+                <div class="line l120"><span>120 sec</span></div>
+                <div class="line l60"><span>60 sec</span></div>
+                <div class="line l0"><span>0 sec</span></div>
+              </div>
+              <div class="xaxis"><span>Old tool</span><span>New tool</span></div>
+              <ul class="legend">
+                <li>Old tool <b>75 sec</b></li>
+                <li class="new">New tool <b>30 sec</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <nav class="pager" aria-label="Projects">
+        <a class="prev" href="archive.html">Previous project</a>
+        <a class="next" href="cloud.html">Next project</a>
+      </nav>
+      <p class="copy">© 2026 Content By Janine</p>
+    </div>
+  </footer>
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+  <script type="module" src="./src/zoom.ts"></script>
+</body>
+</html>
