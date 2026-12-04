@@ -354,6 +354,21 @@ main img[data-zoom] { cursor: zoom-in; }
 
 /* ---------- Responsive ---------- */
 @media (min-width: 981px) { .hero-art .sun-grp { transform: translateX(110px); } }
+/* Case study summary: problem, what I did, result. The first thing on each case study, for readers who skim. */
+.panel.summary { margin: 0 0 clamp(48px, 7vw, 80px); }
+.summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.summary-grid > div { padding: clamp(16px, 2.4vw, 26px); border-left: 2px solid var(--ink); }
+.summary-grid > div:first-child { border-left: 0; }
+.summary-grid dt { font: 600 .72rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--magenta-ink); }
+.summary-grid dd { margin-top: 8px; font-size: 1rem; line-height: 1.55; }
+.summary-grid .result { background: var(--sand); }
+.summary-grid .result dd { font-weight: 600; }
+@media (max-width: 760px) {
+  .summary-grid { grid-template-columns: 1fr; }
+  .summary-grid > div { border-left: 0; border-top: 2px solid var(--ink); }
+  .summary-grid > div:first-child { border-top: 0; }
+}
+
 @media (max-width: 980px) {
   .hero-art .reflect { display: none; }
   .hero::before { background: linear-gradient(0deg, rgba(23,11,43,.92) 0%, rgba(23,11,43,.72) 50%, rgba(23,11,43,.1) 78%, transparent 100%); }
