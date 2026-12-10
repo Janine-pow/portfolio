@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Designing a Release Management Experience for Automotive Developers – Janine Bauer</title>
+  <title>Release Wave: Release Readiness at a Glance – Janine Bauer</title>
   <meta name="description" content="Case study: a unified maturity dashboard that made finding a failure cause 60% faster in usability tests.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Release Wave: Release Management for Automotive Developers – Janine Bauer">
+  <meta property="og:title" content="Release Wave: Release Readiness at a Glance – Janine Bauer">
   <meta property="og:description" content="Case study: a unified maturity dashboard that made finding a failure cause 60% faster in usability tests.">
   <meta property="og:url" content="https://janine-pow.github.io/portfolio/release.html">
   <meta property="og:image" content="https://janine-pow.github.io/portfolio/og.jpg">
@@ -15,9 +15,15 @@
   <meta property="og:image:height" content="419">
   <meta property="og:image:alt" content="Janine Bauer's portfolio: retro sunset hero with her portrait">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#170b2b">
+  <meta name="theme-color" content="#ffffff">
+  <script>document.documentElement.classList.add("clean")</script>
+  <!-- Colorful design is parked (see BACKLOG.md). To bring it back, replace the line above with:
+  <script>try{var d=new URLSearchParams(location.search).get("design")||localStorage.getItem("design");if(d!=="colorful")document.documentElement.classList.add("clean")}catch(e){}</script>
+  and set COLORFUL_ENABLED = true in src/design.ts. -->
   <link rel="icon" href="./src/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./src/release.css">
+  <link rel="stylesheet" href="./src/ui.css">
+  <link rel="stylesheet" href="./src/clean.css">
 </head>
 <body class="case case-release" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -31,18 +37,20 @@
       <div class="case-art" aria-hidden="true"></div>
       <div class="wrap case-hero-in">
         <p class="case-kicker" aria-hidden="true">Case study</p>
-        <h1>Designing a Release Management Experience for Automotive Developers</h1>
-        <ul class="chips"><li>UX Strategy</li><li>Branding</li><li>Workflow Design</li></ul>
+        <h1>Release Wave: Release Readiness at a Glance</h1>
+        <ul class="chips"><li>Developer Tools</li><li>UX Research</li><li>Branding</li></ul>
+        <div class="case-hero-pic" aria-hidden="true"><img src="./src/img/release/screen-maturity.svg" alt="" width="1440" height="960"></div>
       </div>
     </div>
     <div class="meta-strip">
       <div class="wrap">
         <dl class="meta">
-          <div><dt>Industry</dt><dd>Automotive</dd></div>
-          <div><dt>Year</dt><dd>2024</dd></div>
-          <div><dt>Role</dt><dd>UX Lead</dd></div>
-          <div><dt>My Team</dt><dd>UXR (at start)</dd></div>
+          <div><dt>Industry</dt><dd>Automotive developer experience</dd></div>
+          <div><dt>Year</dt><dd>2024 – ongoing</dd></div>
+          <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
+          <div><dt>My Team</dt><dd>UX researcher, development team, product owner</dd></div>
         </dl>
+        <p class="ai-label"><span class="ai-pill">AI</span> Screens and illustrations on this page are abstracted recreations with sample data, generated with AI. The Release Wave logo is my own design.</p>
       </div>
     </div>
   </header>
@@ -53,47 +61,34 @@
         <div class="panel pop summary">
           <h2 class="panel-title">At a glance</h2>
           <dl class="summary-grid">
-            <div><dt>Problem</dt><dd>Developers switched between several disconnected tools to judge whether a software release was ready, so release decisions were slow and uncertain.</dd></div>
-            <div><dt>What I did</dt><dd>Led six usability studies and journey workshops, simplified the information architecture, and designed a maturity overview built into the existing CI/CD tools, plus the Release Wave brand.</dd></div>
-            <div class="result"><dt>Result</dt><dd>Finding a failure cause dropped from ~75 to ~30 seconds in usability tests: 60% faster.</dd></div>
+            <div><dt>Problem</dt><dd>Developers jumped between disconnected tools to judge if a release was ready.</dd></div>
+            <div><dt>What I did</dt><dd>Research, a simpler structure, a maturity overview and the Release Wave brand.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Finding a failure cause: ~75 → ~30 seconds. 60% faster.</dd></div>
           </dl>
         </div>
         <header class="sec-head">
-          <p class="sec-no" aria-hidden="true">01</p>
-          <h2>Background &amp; <em>Goals</em></h2>
+          <p class="sec-no" aria-hidden="true">01 · Background</p>
+          <h2>Background &amp; <em>goals</em></h2>
         </header>
-        <div class="cols">
-          <div>
-            <p class="prose">Automotive developers relied on several disconnected tools to understand software release readiness. Finding the right information was slow, inconsistent, and often required switching between multiple systems. As a result, release decisions took longer and confidence in the process was low.</p>
-            <p class="prose">The goal was to resolve this inefficiency by providing developers with quick, reliable access to consolidated test information. By redesigning the dashboard to feature a "maturity overview," the project aimed to cut failure analysis time, boost developer confidence, and ultimately accelerate release cycles.</p>
-          </div>
-          <div class="panel pop on-sand deliverables">
-            <h3 class="panel-title">Deliverables</h3>
-            <div class="panel-body">
-              <ul class="ticks">
-                <li>Desk Research: Competitor and design analysis</li>
-                <li>Branding: Logo and moodboard creation</li>
-                <li>Architecture: User journey and information architecture mapping</li>
-                <li>Design &amp; handover: Prototyping and MVP shaping</li>
-                <li>Validation: Usability studies</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <ul class="bgoals">
+          <li><span class="lbl">Before</span><p>Release status was spread over several tools. Decisions were slow and unsure.</p></li>
+          <li><span class="lbl">Goal</span><p>One maturity overview that shows readiness at a glance.</p></li>
+          <li><span class="lbl">Delivered</span><p>Research, journey and structure, logo, prototype and MVP, usability studies.</p></li>
+        </ul>
       </div>
     </section>
 
     <section class="band sand">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-no" aria-hidden="true">02</p>
-          <h2>Analysis</h2>
+          <p class="sec-no" aria-hidden="true">02 · Research</p>
+          <h2>Where developers lose <em>time</em></h2>
         </header>
-        <p class="prose">To identify where developers lost time, we conducted six usability studies and user journey workshops. This research defined two key personas, mapped pain points, and designed a streamlined "to-be" user journey.</p>
+        <p class="prose">Six usability studies and journey workshops showed where developers lose time.</p>
         <p class="methods">Usability study <span>✧</span> Personas <span>✧</span> User journey map</p>
 
         <div class="panel pop">
-          <h4 class="panel-title">Discovered different perspectives</h4>
+          <h3 class="panel-title">Discovered different perspectives</h3>
           <div class="panel-body personas">
             <div class="persona persona-ingo">
               <div class="persona-head">
@@ -101,7 +96,7 @@
                 <img src="./src/img/release/avatar-ingo.webp" alt="Avatar of Ingo Gill: a man with short curly hair, dark glasses and a pink jacket" width="130" height="141" loading="lazy">
               </div>
               <p class="persona-name">Ingo Gill</p>
-              <p class="persona-text">An experienced developer who primarily needs an overview to quickly assess release readiness</p>
+              <p class="persona-text">Experienced. Wants a quick overview.</p>
             </div>
             <div class="persona persona-priya">
               <div class="persona-head">
@@ -109,22 +104,22 @@
                 <p class="bubble"><span>Are all checks<br>running<br>through?</span></p>
               </div>
               <p class="persona-name">Priya Kapoor</p>
-              <p class="persona-text">A less experienced developer who frequently checks details to grasp what's happening</p>
+              <p class="persona-text">Newer. Checks the details often.</p>
             </div>
           </div>
 
-          <h4 class="panel-title mid">Key Insights</h4>
+          <h3 class="panel-title mid">Key Insights</h3>
           <div class="panel-body grid-3 insights">
-            <div class="tile"><h4>Information Accessibility</h4><p>Users find it frustrating to have to click through multiple links to find the failure cause, which makes navigation time-consuming.</p></div>
-            <div class="tile"><h4>Interface Navigation Challenges</h4><p>Users struggle navigating between different interfaces, causing delays and a lack of familiarity, leading to frustration.</p></div>
-            <div class="tile"><h4>Maturity Status Uncertainty</h4><p>Users lack transparency about the maturity of the software, making it difficult to determine whether it is ready for release to customers.</p></div>
+            <div class="tile"><h4>Hard to find</h4><p>Too many clicks to reach the failure cause.</p></div>
+            <div class="tile"><h4>Too many tools</h4><p>Switching between tools costs time.</p></div>
+            <div class="tile"><h4>Unclear status</h4><p>Nobody can see if a release is ready.</p></div>
           </div>
         </div>
 
         <figure class="panel pop">
-          <h4 class="panel-title">Complexity of the User Journey</h4>
+          <h3 class="panel-title">Complexity of the User Journey</h3>
           <div class="panel-body">
-            <img src="./src/img/release/user-journey.webp" alt="Whiteboard of the user journey: a swimlane diagram with many process steps, decisions, connecting lines and sticky notes" width="887" height="365" loading="lazy">
+            <img src="./src/img/release/user-journey.svg" alt="The as-is user journey as a swimlane diagram: six roles and the toolchain in lanes across the phases plan, build and test, and release, with many steps, decisions, hand-offs between roles and sticky notes marking pain points, ideas and open questions" width="1200" height="560" loading="lazy">
           </div>
         </figure>
       </div>
@@ -133,69 +128,148 @@
     <section class="band light">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-no" aria-hidden="true">03</p>
-          <h2>Design &amp; <em>Prototyping</em></h2>
+          <p class="sec-no" aria-hidden="true">03 · Design</p>
+          <h2>One place for release <em>readiness</em></h2>
         </header>
-        <p class="prose">Based on our user research, I redesigned the workflow to show release readiness at a glance through a simplified information architecture and a fast, intuitive prototype built into existing CI/CD tools. To unite this experience, I also designed the "Release Wave" brand and logo to represent the heartbeat of the code.</p>
-        <p class="methods">Information architecture <span>✧</span> Logo design <span>✧</span> Prototype</p>
+        <p class="prose">One place for release readiness, built into the existing CI/CD tools, with its own brand.</p>
+        <p class="methods">Information architecture <span>✧</span> MVP workshop <span>✧</span> Logo design <span>✧</span> Prototype</p>
 
         <figure class="panel pop ia">
-          <h4 class="panel-title">Simplified Information Architecture</h4>
+          <h3 class="panel-title">Information architecture</h3>
           <div class="panel-body">
-            <img src="./src/img/release/information-architecture.webp" alt="Tree diagram of the simplified information architecture: Home at the top, six areas below it, and the repository branch leading through maturity to CD checks, CI checks and release" width="629" height="333" loading="lazy">
+            <div class="viewer flip">
+              <div class="vstage contain">
+                <img class="on" data-step="0" src="./src/img/release/ia-before.svg" alt="Before: three separate tools, each with its own tree of pages; the developer in the middle has to jump between all three for nearly every task" width="640" height="420" loading="lazy">
+                <img data-step="1" src="./src/img/release/ia-after.svg" alt="After: one tree starting at Home, with a highlighted short path through the repository, maturity, checks and commit down to the failure cause" width="640" height="420" loading="lazy">
+                <span class="vcount" aria-live="polite">1 / 2</span>
+              </div>
+              <ol class="vsteps">
+                <li><button type="button" class="vstep on" data-step="0" aria-current="step"><span class="lbl">Before</span><strong>Three separate tools</strong><span class="vtext">Developers jumped between all three for almost every question.</span></button></li>
+                <li><button type="button" class="vstep" data-step="1"><span class="lbl">After</span><strong>One place, short path</strong><span class="vtext">From the maturity overview straight to the failure cause.</span></button></li>
+              </ol>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="panel pop mvp">
+          <h3 class="panel-title">MVP workshop: what to build first</h3>
+          <div class="panel-body mvp-body">
+            <div>
+              <p>I moderated an MVP workshop with three views on every feature:</p>
+              <ul class="ticks">
+                <li><strong>Product owner:</strong> business value</li>
+                <li><strong>Me:</strong> user needs</li>
+                <li><strong>Lead developer:</strong> effort</li>
+              </ul>
+              <p>Rated in one matrix, the first features were clear. Hover the matrix to see them.</p>
+            </div>
+            <svg class="mvp-matrix" viewBox="0 0 420 360" role="img" aria-label="Prioritisation matrix: features as dots, placed by importance (up) and effort (right), dot size shows how long a feature takes. The dots in the important, low-effort corner are highlighted as the first set to start with.">
+              <rect class="q-start" x="40" y="10" width="175" height="150"/>
+              <rect class="q" x="215" y="10" width="175" height="150"/>
+              <rect class="q" x="40" y="160" width="175" height="150"/>
+              <rect class="q" x="215" y="160" width="175" height="150"/>
+              <text class="q-label strong" x="52" y="32">Start here</text>
+              <text class="q-label" x="378" y="32" text-anchor="end">Plan next</text>
+              <text class="q-label" x="52" y="300">Nice to have</text>
+              <text class="q-label" x="378" y="300" text-anchor="end">Leave out for now</text>
+                <circle class="pick" cx="110" cy="70" r="9"/>
+                <circle class="pick" cx="160" cy="100" r="6"/>
+                <circle class="pick" cx="135" cy="150" r="11"/>
+                <circle class="pick" cx="190" cy="65" r="7"/>
+                <circle class="pick" cx="195" cy="138" r="5"/>
+                <circle class="dot" cx="295" cy="80" r="13"/>
+                <circle class="dot" cx="360" cy="120" r="10"/>
+                <circle class="dot" cx="330" cy="55" r="8"/>
+                <circle class="dot" cx="150" cy="225" r="6"/>
+                <circle class="dot" cx="205" cy="260" r="9"/>
+                <circle class="dot" cx="128" cy="262" r="5"/>
+                <circle class="dot" cx="340" cy="230" r="12"/>
+                <circle class="dot" cx="378" cy="252" r="9"/>
+                <circle class="dot" cx="292" cy="262" r="7"/>
+              <path class="axis" d="M40 10V310H390"/>
+              <text class="ax" x="215" y="334" text-anchor="middle">Effort →</text>
+              <text class="ax" x="16" y="160" text-anchor="middle" transform="rotate(-90 16 160)">Importance →</text>
+              <circle class="dot" cx="250" cy="352" r="4"/><circle class="dot" cx="268" cy="352" r="7"/>
+              <text class="ax small" x="282" y="356">size = time needed</text>
+            </svg>
           </div>
         </figure>
 
         <div class="panel pop brand-board">
+          <h3 class="panel-title brand-title">Rebranding: the logo</h3>
+          <div class="brand-story">
+            <p>Several options, one team workshop, one winner: Release Wave.</p>
+            <ul class="ticks">
+              <li><strong>The heart</strong> is the software's maturity.</li>
+              <li><strong>The wave</strong>: releases come again and again.</li>
+            </ul>
+          </div>
           <div class="brand-col">
             <div class="logo-panel">
               <div class="logo-tile">
-                <img src="./src/img/release/logo-heart-name.png" alt="Release Wave logo: a blue faceted heart above the name Release Wave" width="114" height="110" loading="lazy">
+                <img src="./src/img/release/logo-heart.svg" alt="Release Wave logo: a blue faceted heart" width="200" height="200" loading="lazy">
               </div>
             </div>
-            <div class="logo-pair">
-              <div class="on-dark"><img src="./src/img/release/logo-heart-dark.webp" alt="The blue heart logo on a dark background" width="105" height="94" loading="lazy"></div>
-              <div><img src="./src/img/release/logo-heart-light.webp" alt="The blue heart logo on a white background" width="105" height="94" loading="lazy"></div>
+          </div>
+          <div class="brand-col">
+            <div class="compare logo-compare" style="--pos: 50%">
+              <img class="compare-light" src="./src/img/release/logo-mode-light.svg" alt="The Release Wave logo with its name on a white background" width="800" height="600" loading="lazy">
+              <img class="compare-dark" src="./src/img/release/logo-mode-dark.svg" alt="The same logo on a dark background" width="800" height="600" loading="lazy">
+              <span class="compare-line" aria-hidden="true"><span>‹ ›</span></span>
+              <span class="compare-tag left" aria-hidden="true">Dark</span>
+              <span class="compare-tag right" aria-hidden="true">Light</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the logo on dark (left) and on light (right)">
             </div>
-          </div>
-          <div class="brand-col shots">
-            <img src="./src/img/release/ui-header-dark.png" alt="Application header in dark mode with the heart logo, Repository, a search field and icons; the content area is empty" width="499" height="236" loading="lazy">
-            <img src="./src/img/release/ui-header-light.png" alt="The same application header in light mode; the content area is empty" width="499" height="247" loading="lazy">
+            <p class="compare-hint">Drag to compare dark and light.</p>
           </div>
         </div>
-
-        <div class="panel pop banner">
-          <div class="banner-text">
-            <img src="./src/img/release/logo-release-wave.webp" alt="release wave" width="88" height="42" loading="lazy">
-            <h4>Where code flows,<br>maturity grows</h4>
-            <p>Continuous integration and delivery for busy development teams, empowering faster, smarter releases.</p>
+        <h3 class="h3 phase">The prototype</h3>
+        <div class="viewer">
+          <div class="vstage panel pop">
+            <img class="on" data-step="0" src="./src/img/release/screen-maturity.svg" alt="Maturity overview: the planned release level 8 next to the achieved level 2 with the note “6 levels below target”, four check gauges, an expanded list of what is missing to reach level 8, a release level history chart with the level for each of the last 14 days, and the last release" width="1440" height="960" loading="lazy">
+            <img data-step="1" src="./src/img/release/screen-checks.svg" alt="Commit detail: a list of commits on the left, the failed commit selected; in the middle the CI checks grouped by requirements, build, code verification and functional verification, with failed checks highlighted; on the right “Possible failures” explaining the likely cause of each failed check" width="1440" height="960" loading="lazy">
+            <button type="button" class="vnav prev" aria-label="Previous screen">‹</button>
+            <button type="button" class="vnav next" aria-label="Next screen">›</button>
+            <span class="vcount" aria-live="polite">1 / 2</span>
           </div>
-          <img src="./src/img/release/hero-illustration.webp" alt="Illustration: a small laptop with a terminal prompt, a large laptop showing the release wave dashboard with a magnified card “Continuous Delivery CD” (maturity, deploy passed, 15/20 dependencies, 5 unreleased packages), and a car" width="688" height="457" loading="lazy">
+          <ol class="vsteps">
+            <li><button type="button" class="vstep on" data-step="0" aria-current="step"><span class="lbl">Screen 1</span><strong>Maturity overview</strong><span class="vtext">Planned vs. achieved level, and what is missing. The standout in testing.</span></button></li>
+            <li><button type="button" class="vstep" data-step="1"><span class="lbl">Screen 2</span><strong>Checks and failures</strong><span class="vtext">Failed checks by stage, with the likely cause right next to them.</span></button></li>
+          </ol>
         </div>
+        <figure class="panel pop shot artifacts">
+          <h3 class="panel-title">Delivery artifacts, dark and light. Drag to compare.</h3>
+          <div class="panel-body">
+              <div class="compare" style="--pos: 50%">
+                <img class="compare-light" src="./src/img/release/screen-artifacts.svg" alt="Delivery artifacts in light mode: quick downloads for binaries and logs, and a table of partitions with selectable files, their type, expiry date and size, with a button to download the selected files" width="1440" height="960" loading="lazy">
+                <img class="compare-dark" src="./src/img/release/screen-artifacts-dark.svg" alt="The same screen in dark mode" width="1440" height="960" loading="lazy">
+                <span class="compare-line" aria-hidden="true"><span>‹ ›</span></span>
+                <span class="compare-tag left" aria-hidden="true">Dark</span>
+                <span class="compare-tag right" aria-hidden="true">Light</span>
+                <input type="range" min="0" max="100" value="50" aria-label="Slide to compare dark mode (left) and light mode (right)">
+              </div>
+          </div>
+        </figure>
       </div>
     </section>
 
     <section class="band dark">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-no" aria-hidden="true">04</p>
-          <h2>Key <em>insights</em></h2>
+          <p class="sec-no" aria-hidden="true">04 · Results</p>
+          <h2>Faster to the <em>cause</em></h2>
         </header>
         <div class="cols insight-cols">
           <div>
-            <p class="prose">In live usability testing, participants confirmed that the <strong>maturity overview was the standout improvement</strong>. Beyond that, a measurable efficiency gain emerged:</p>
-            <ul class="ticks list">
-              <li>Identifying failure causes took ~75 seconds with the old tool.</li>
-              <li>With Release Wave, the same task took just ~30 seconds.</li>
-            </ul>
-            <p class="prose">That's a <strong>60% faster</strong> resolution time, giving developers <strong>more confidence and speeding up release decisions</strong>.</p>
+<p class="prose">In usability tests, the maturity overview was the <strong>standout</strong>. Finding a failure cause went from <strong>~75 to ~30 seconds</strong>.</p>
+            <p class="prose">The project is ongoing.</p>
             <p class="methods">Usability testing</p>
           </div>
 
           <div class="panel pop chart">
-            <h4 class="panel-title">Find the failure cause</h4>
+            <h3 class="panel-title">Find the failure cause</h3>
             <div class="panel-body">
-              <p class="big">60% faster</p>
+              <p class="big"><span class="count" data-to="60">60</span>% faster</p>
               <div class="plot" role="img" aria-label="Bar chart: old tool 75 seconds, new tool 30 seconds, on a scale from 0 to 120 seconds">
                 <div class="bars"><div class="bar old"><i></i></div><div class="bar new"><i></i></div></div>
                 <div class="line l120"><span>120 sec</span></div>
@@ -212,18 +286,35 @@
         </div>
       </div>
     </section>
+    <section class="band light marketing">
+      <div class="wrap">
+        <p class="sec-no eyebrow">05 · Brand in use</p>
+        <div class="panel pop banner">
+          <div class="banner-text">
+            <img src="./src/img/release/logo-release-wave.webp" alt="release wave" width="88" height="42" loading="lazy">
+            <h4>Where code flows,<br>maturity grows</h4>
+            <p>Continuous integration and delivery for busy development teams, empowering faster, smarter releases.</p>
+          </div>
+          <img src="./src/img/release/hero-illustration.webp" alt="Illustration: a small laptop with a terminal prompt, a large laptop showing the release wave dashboard with a magnified card “Continuous Delivery CD” (maturity, deploy passed, 15/20 dependencies, 5 unreleased packages), and a car" width="688" height="457" loading="lazy">
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
       <nav class="pager" aria-label="Projects">
-        <a class="prev" href="archive.html">Previous project</a>
-        <a class="next" href="cloud.html">Next project</a>
+        <a class="prev" href="cloud.html">Previous project</a>
+        <a class="next" href="ai.html">Next project</a>
       </nav>
       <p class="copy">© 2026 Janine Bauer</p>
     </div>
   </footer>
   <a class="to-top" href="#top" aria-label="Back to top">↑</a>
   <script type="module" src="./src/zoom.ts"></script>
+  <script type="module" src="./src/compare.ts"></script>
+  <script type="module" src="./src/journeys.ts"></script>
+  <script type="module" src="./src/reveal.ts"></script>
+  <script type="module" src="./src/design.ts"></script>
 </body>
 </html>

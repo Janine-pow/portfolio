@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="526" height="156" viewBox="0 0 526 156">
+<rect width="526" height="156" fill="#fff"/>
+<path d="M136.5 104.0A64 64 0 0 1 19.5 104.0 M19.5 52.0A64 64 0 0 1 136.5 52.0" fill="none" stroke="#c9b6f7" stroke-width="11" stroke-linecap="round"/><path d="M114.4 99.0A42 42 0 0 1 41.6 99.0 M41.6 57.0A42 42 0 0 1 114.4 57.0" fill="none" stroke="#6b3fc0" stroke-width="11" stroke-linecap="round"/>
+<circle cx="78" cy="78" r="16" fill="none" stroke="#2a1a5e" stroke-width="10"/>
+<circle cx="25" cy="78" r="11" fill="#8c6cf0"/><circle cx="131" cy="78" r="11" fill="#8c6cf0"/>
+<text x="186" y="66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#2a1a5e">Service</text>
+<text x="186" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="54" font-weight="400" fill="#2a1a5e">Hub</text>
+</svg>

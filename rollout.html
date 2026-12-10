@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rollout: Learning From Users After Launch – Janine Bauer</title>
+  <meta name="description" content="Case study: a research and feedback framework that takes an AI tool from first usability tests to a rollout for ~500–1,000 users.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rollout: Learning From Users After Launch – Janine Bauer">
+  <meta property="og:description" content="Case study: a research and feedback framework that takes an AI tool from first usability tests to a rollout for ~500–1,000 users.">
+  <meta property="og:url" content="https://janine-pow.github.io/portfolio/rollout.html">
+  <meta property="og:image" content="https://janine-pow.github.io/portfolio/og.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="419">
+  <meta property="og:image:alt" content="Janine Bauer's portfolio: retro sunset hero with her portrait">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <script>document.documentElement.classList.add("clean")</script>
+  <!-- Colorful design is parked (see BACKLOG.md). To bring it back, replace the line above with:
+  <script>try{var d=new URLSearchParams(location.search).get("design")||localStorage.getItem("design");if(d!=="colorful")document.documentElement.classList.add("clean")}catch(e){}</script>
+  and set COLORFUL_ENABLED = true in src/design.ts. -->
+  <link rel="icon" href="./src/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/rollout.css">
+  <link rel="stylesheet" href="./src/ui.css">
+  <link rel="stylesheet" href="./src/clean.css">
+</head>
+<body class="case case-rollout" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">Janine</span><span class="brand-script">Portfolio</span></a>
+    <nav aria-label="Navigation"><a class="back" href="index.html#initiative">Back</a></nav>
+  </header>
+
+  <header class="case-hero">
+    <div class="case-hero-main">
+      <div class="case-art" aria-hidden="true"></div>
+      <div class="wrap case-hero-in">
+        <p class="case-kicker" aria-hidden="true">Case study</p>
+        <h1>Rollout: Learning From Users After Launch</h1>
+        <ul class="chips"><li>UX Research</li><li>Feedback Strategy</li><li>Evaluation</li></ul>
+      </div>
+    </div>
+    <div class="meta-strip">
+      <div class="wrap">
+        <dl class="meta">
+          <div><dt>Users</dt><dd>~500–1,000</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Role</dt><dd>UX Lead, Research &amp; Rollout</dd></div>
+          <div><dt>My Team</dt><dd class="team">AI project team, a colleague for communication, 2 UX interns (mentored by me)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band light">
+      <div class="wrap">
+        <nav class="series" aria-label="Agentic use cases, a story in three parts">
+          <p class="lbl">Agentic use cases · a story in three parts</p>
+          <ol>
+            <li><a href="ai.html">UX Foundation</a></li>
+            <li><a href="assistant.html">SpecMate</a></li>
+            <li><span aria-current="page">Rollout</span></li>
+          </ol>
+        </nav>
+        <div class="panel pop summary">
+          <h2 class="panel-title">At a glance</h2>
+          <dl class="summary-grid">
+            <div><dt>Problem</dt><dd>Feedback came by chance and got lost.</dd></div>
+            <div><dt>What I did</dt><dd>Feedback channels and evaluation across three phases.</dd></div>
+            <div class="result"><dt>Result</dt><dd>A structured feedback stream, reusable for other tools.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="band sand">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no">01 · The framework</p>
+          <h2>Three phases, one <em>feedback loop</em></h2>
+          <p class="sec-sub">AI tools fail when they never become part of daily work. So we learn at every stage.</p>
+        </header>
+<ul class="stats"><li><b><span class="count" data-to="3">3</span></b><span>phases</span></li><li><b><span class="count" data-to="5">5</span></b><span>test sessions</span></li><li><b><span class="count" data-to="8">8</span></b><span>feedback channels</span></li><li><b>500–1k</b><span>users</span></li></ul>
+<div class="tabs"><div class="tablist" role="tablist"><button type="button" role="tab" id="phase-t0" aria-controls="phase-p0" aria-selected="true"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></span>Validate</button><button type="button" role="tab" id="phase-t1" aria-controls="phase-p1" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="5" cy="10" r="2"/><path d="M1.5 18a3.5 3.5 0 0 1 4.5-3.3"/><circle cx="19" cy="10" r="2"/><path d="M22.5 18a3.5 3.5 0 0 0-4.5-3.3"/></svg></span>Pilot</button><button type="button" role="tab" id="phase-t2" aria-controls="phase-p2" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></svg></span>Scale</button></div><div class="tabpanel" role="tabpanel" id="phase-p0" aria-labelledby="phase-t0"><p class="tp">Check basic usability.</p><ul class="chips"><li>Usability tests</li></ul><p class="out">Biggest barriers fixed before the pilot.</p></div><div class="tabpanel" role="tabpanel" id="phase-p1" aria-labelledby="phase-t1" hidden><p class="tp">Learn in real daily work.</p><ul class="chips"><li>Survey</li><li>Help chat</li><li>Focus groups</li></ul><p class="out">What stands out, where users stumble, and why.</p></div><div class="tabpanel" role="tabpanel" id="phase-p2" aria-labelledby="phase-t2" hidden><p class="tp">Support the broad rollout.</p><ul class="chips"><li>Support channel</li><li>Feature requests</li><li>Bug reports</li><li>Regular surveys</li><li>In-tool feedback</li></ul><p class="out">Channels for everyone, feedback in one structure.</p></div></div>
+        <p class="layer-line">Across all phases: presentations, recordings, docs and onboarding.</p>
+        <h3 class="h3 phase">The loop</h3>
+<ol class="cycle" aria-label="Feedback loop in four steps, repeating">
+  <li><b>1</b><strong>Collect</strong><span>all channels, one place</span></li>
+  <li><b>2</b><strong>Cluster</strong><span>into themes</span></li>
+  <li><b>3</b><strong>Prioritise</strong><span>frequency, impact, effort</span></li>
+  <li><b>4</b><strong>Report back</strong><span>what we do, and don't</span></li>
+</ol>
+      </div>
+    </section>
+    <section class="band dark">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no">02 · My role</p>
+          <h2>Everything UX and <em>research</em></h2>
+          <p class="sec-sub">Planned it, aligned it with the product team, and run it. I also mentor two UX interns.</p>
+        </header>
+<ul class="icards"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></span><strong>Research</strong><span>surveys, usability tests, focus groups</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><strong>Process</strong><span>workflows and templates others can reuse</span></li></ul>
+      </div>
+    </section>
+    <section class="band light">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no">03 · Impact</p>
+          <h2>What the framework <em>changed</em></h2>
+        </header>
+<ul class="icards"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><strong>Structured feedback</strong><span>clear channels instead of chance</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><strong>Right problems</strong><span>integration and data, not the UI</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><strong>Reusable</strong><span>documented for further tools</span></li></ul>
+        <p class="prose learned">What I learned: with AI tools, launch is the beginning of design, not the end.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <nav class="pager" aria-label="Projects">
+        <a class="prev" href="assistant.html">Previous project</a>
+        <a class="next" href="cloud.html">Next project</a>
+      </nav>
+      <p class="copy">© 2026 Janine Bauer</p>
+    </div>
+  </footer>
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+  <script type="module" src="./src/zoom.ts"></script>
+  <script type="module" src="./src/journeys.ts"></script>
+  <script type="module" src="./src/reveal.ts"></script>
+  <script type="module" src="./src/tabs.ts"></script>
+  <script type="module" src="./src/design.ts"></script>
+</body>
+</html>

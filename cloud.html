@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Designing a Self-Service Cloud Platform – Janine Bauer</title>
+  <title>Service Hub: Self-Service Cloud for Dev Teams – Janine Bauer</title>
   <meta name="description" content="Case study: a role-based self-service platform that lets development teams run cloud services without manual support.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Designing a Self-Service Cloud Platform – Janine Bauer">
+  <meta property="og:title" content="Service Hub: Self-Service Cloud for Dev Teams – Janine Bauer">
   <meta property="og:description" content="Case study: a role-based self-service platform that lets development teams run cloud services without manual support.">
   <meta property="og:url" content="https://janine-pow.github.io/portfolio/cloud.html">
   <meta property="og:image" content="https://janine-pow.github.io/portfolio/og.jpg">
@@ -15,9 +15,15 @@
   <meta property="og:image:height" content="419">
   <meta property="og:image:alt" content="Janine Bauer's portfolio: retro sunset hero with her portrait">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#170b2b">
+  <meta name="theme-color" content="#ffffff">
+  <script>document.documentElement.classList.add("clean")</script>
+  <!-- Colorful design is parked (see BACKLOG.md). To bring it back, replace the line above with:
+  <script>try{var d=new URLSearchParams(location.search).get("design")||localStorage.getItem("design");if(d!=="colorful")document.documentElement.classList.add("clean")}catch(e){}</script>
+  and set COLORFUL_ENABLED = true in src/design.ts. -->
   <link rel="icon" href="./src/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./src/cloud.css">
+  <link rel="stylesheet" href="./src/ui.css">
+  <link rel="stylesheet" href="./src/clean.css">
 </head>
 <body class="case case-cloud" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -31,17 +37,20 @@
       <div class="case-art" aria-hidden="true"></div>
       <div class="wrap case-hero-in">
         <p class="case-kicker" aria-hidden="true">Case study</p>
-        <h1>Designing a Self-Service Cloud Platform for Internal and External Development Teams</h1>
-        <ul class="chips"><li>UX/UI</li><li>Branding</li><li>Web Design</li></ul>
+        <h1>Service Hub: Self-Service Cloud for Dev Teams</h1>
+        <ul class="chips"><li>B2B Platform</li><li>Role-based UX</li><li>Branding</li></ul>
+        <div class="case-hero-pic" aria-hidden="true"><img src="./src/img/cloud/hub-dashboard.svg" alt="" width="1440" height="900"></div>
       </div>
     </div>
     <div class="meta-strip">
       <div class="wrap">
         <dl class="meta">
           <div><dt>Industry</dt><dd>Automotive</dd></div>
-          <div><dt>Year</dt><dd>2025</dd></div>
-          <div><dt>Role</dt><dd>Lead Designer</dd></div>
+          <div><dt>Year</dt><dd>2025 – ongoing</dd></div>
+          <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
+          <div><dt>My Team</dt><dd>Product owner, development team</dd></div>
         </dl>
+        <p class="ai-label"><span class="ai-pill">AI</span> Screens and illustrations on this page are abstracted recreations with sample data, generated with AI. The logo is based on my original design, adapted for this page.</p>
       </div>
     </div>
   </header>
@@ -52,94 +61,45 @@
         <div class="panel pop summary">
           <h2 class="panel-title">At a glance</h2>
           <dl class="summary-grid">
-            <div><dt>Problem</dt><dd>Teams depended on manual support from cloud engineers to set up and run cloud services, a process that did not scale.</dd></div>
-            <div><dt>What I did</dt><dd>Defined the product direction, a role-based information architecture and the UI and brand of a self-service platform, from landing page to project dashboard.</dd></div>
-            <div class="result"><dt>Result</dt><dd>A self-service platform validated with one service and three user roles, then expanded with more services, workflows and roles.</dd></div>
+            <div><dt>Problem</dt><dd>Teams waited on cloud engineers for every setup. It did not scale.</dd></div>
+            <div><dt>What I did</dt><dd>Product direction, role-based structure, UI and brand.</dd></div>
+            <div class="result"><dt>Result</dt><dd>A self-service platform, validated with one service, now growing.</dd></div>
           </dl>
         </div>
         <header class="sec-head">
-          <p class="sec-no" aria-hidden="true">01</p>
-          <h2>Background &amp; <em>Goals</em></h2>
+          <p class="sec-no" aria-hidden="true">01 · Background</p>
+          <h2>Background &amp; <em>goals</em></h2>
         </header>
-        <div class="grid-2 intro">
-          <p class="prose">The Cloud Services team wanted to replace a fragmented internal process with a scalable self service platform. Instead of relying on manual support, developers should be able to provision cloud services independently. The primary goal was to empower customers to manage their own cloud services, from building artifacts to deploying applications, without needing direct contact with our engineers.</p>
-          <p class="prose">The design identity is built around the concept of "empowered autonomy." The experience puts the user in control, making a powerful and technical service feel accessible and transparent. The design system revolves around a role-based architecture, providing a tailored interface for everyone from high-level admins to daily viewers. This approach, combined with a clean and structured dashboard, demystifies the complexity of the underlying services, guiding the user from a project overview to final artifact generation with confidence.</p>
-        </div>
+        <ul class="bgoals">
+          <li><span class="lbl">Before</span><p>Teams waited on engineers to set up every cloud service by hand.</p></li>
+          <li><span class="lbl">Goal</span><p>Teams build and deploy on their own, without contacting us.</p></li>
+          <li><span class="lbl">Principle</span><p>Users stay in control: clear services, visible progress, a view for each role.</p></li>
+        </ul>
       </div>
     </section>
 
     <section class="band sand">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-no" aria-hidden="true">02</p>
-          <h2>Scaling the <em>Platform</em></h2>
+          <p class="sec-no" aria-hidden="true">02 · Phase 1</p>
+          <h2>Validate the <em>idea</em></h2>
         </header>
+        <p class="prose">Validate the idea with one service and three roles. Click through the steps.</p>
 
-        <h3 class="h3 phase">Phase 1</h3>
-        <p class="prose">Validate the concept with one service and three user roles.</p>
-        <p class="methods">Logo <span>✧</span> Landing page <span>✧</span> Try-out area <span>✧</span> First service</p>
-
-        <figure class="panel pop fig-logo">
-          <img src="./src/img/cloud/logo.png" alt="Logo of the platform: a round mark of concentric blue rings next to the wordmark “Service Hub”" width="526" height="156" loading="lazy">
-        </figure>
-
-        <div class="figs figs-even">
-          <figure class="panel pop">
-            <img src="./src/img/cloud/landing-page.jpg" alt="Landing page: navigation, a hero photo of an electric concept car at a charging station and a “Cloud Service” teaser with a “Read More” button" width="1062" height="714" loading="lazy">
-          </figure>
-          <figure class="panel pop">
-            <img src="./src/img/cloud/validation-service.webp" alt="Try-out area: the “Validation service” page explains the service, offers an example job and lists the three kinds of input it validates" width="1068" height="676" loading="lazy">
-          </figure>
-        </div>
-
-        <div class="figs figs-wide">
-          <figure class="panel pop">
-            <img src="./src/img/cloud/build-jobs.webp" alt="First service: the list “Remote share build jobs” with status filters and a table of jobs with duration, steps, status, start time, creator, source and report" width="1226" height="944" loading="lazy">
-          </figure>
-          <figure class="panel pop">
-            <img src="./src/img/cloud/run-job.png" alt="First service: the “Run job” form with a stepper for General, Resources, Parameters, Steps and Summary" width="870" height="994" loading="lazy">
-          </figure>
-        </div>
-
-        <h3 class="h3 phase phase-2">Phase 2</h3>
-        <p class="prose">Expand the platform with additional services, workflows, and permissions while maintaining a consistent experience.</p>
-        <p class="methods">Information architecture <span>✧</span> Scalable portal <span>✧</span> More roles</p>
-
-        <figure class="panel pop">
-          <img src="./src/img/cloud/vehicle-monitoring.png" alt="A second service in the portal: “Vehicle Monitoring”, a table of vehicles with status, dongle, file, variables and triggers and an open context menu" width="1982" height="1208" loading="lazy">
-        </figure>
-      </div>
-    </section>
-
-    <section class="band dark">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="sec-no" aria-hidden="true">03</p>
-          <h2>The Key Moments &amp; <em>Artefacts</em></h2>
-        </header>
-
-        <div class="moments">
-          <figure class="moment">
-            <h3>Mapping complex workflows</h3>
-            <div class="moment-art fit">
-              <img src="./src/img/cloud/workflow-map.webp" alt="Whiteboard with a swimlane diagram of the user journey: one row per role, process steps and sticky notes" width="678" height="346" loading="lazy">
-            </div>
-            <figcaption>Bringing the end-to-end user journey together.</figcaption>
-          </figure>
-          <figure class="moment">
-            <h3>Validating the concept with stakeholders</h3>
-            <div class="moment-art">
-              <img src="./src/img/cloud/stakeholder-demo.webp" alt="A woman on the back seat of a car works on a tablet with a pen" width="678" height="396" loading="lazy">
-            </div>
-            <figcaption>Customers tailor their driving experience by customizing vehicle settings live on an in-car tablet during a winter demo.</figcaption>
-          </figure>
-          <figure class="moment">
-            <h3>Aligning teams through collaborative workshops</h3>
-            <div class="moment-art">
-              <img src="./src/img/cloud/workshop.webp" alt="A group of people talk and laugh at a table with a laptop, coffee cups and notes" width="676" height="390" loading="lazy">
-            </div>
-            <figcaption>1 week feature development of an admin dashboard. International team collaboration at one place.</figcaption>
-          </figure>
+        <div class="viewer">
+          <div class="vstage panel pop">
+            <img class="on fit" data-step="0" src="./src/img/cloud/logo.svg" alt="Logo of the platform: a round mark of concentric violet rings with two dots on the sides, next to the wordmark “Service Hub”" width="526" height="156" loading="lazy">
+            <img class="" data-step="1" src="./src/img/cloud/hub-landing.svg" alt="Landing page: navigation with a Sign in button, a hero with a car and a network of service icons, a “Cloud services” teaser with a Read more button, and the start of a “What drives us” section" width="1440" height="900" loading="lazy">
+            <img class="" data-step="2" src="./src/img/cloud/hub-tryout.svg" alt="Try-out page of the validation service: a short explanation with a flow from input files through custom checks to results, an example with a Create job button, and the three kinds of input it validates" width="1440" height="900" loading="lazy">
+            <button type="button" class="vnav prev" aria-label="Previous step">‹</button>
+            <button type="button" class="vnav next" aria-label="Next step">›</button>
+            <span class="vcount" aria-live="polite">1 / 3</span>
+          </div>
+          <ol class="vsteps">
+            <li><button type="button" class="vstep on" data-step="0" aria-current="step"><span class="lbl">Step 1</span><strong>Logo and name</strong><span class="vtext">The hub at the core, services as rings, teams plugging in.</span></button></li>
+            <li><button type="button" class="vstep" data-step="1"><span class="lbl">Step 2</span><strong>Landing page</strong><span class="vtext">What the platform offers, before anyone signs in.</span></button></li>
+            <li><button type="button" class="vstep" data-step="2"><span class="lbl">Step 3</span><strong>Try-out</strong><span class="vtext">Test a service with one click before committing.</span></button></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -147,13 +107,87 @@
     <section class="band light">
       <div class="wrap">
         <header class="sec-head">
-          <p class="sec-no" aria-hidden="true">04</p>
-          <h2>Final Solution: A Unified Self-Service <em>Platform</em></h2>
+          <p class="sec-no" aria-hidden="true">03 · Phase 2</p>
+          <h2>One platform, every <em>role</em></h2>
         </header>
+        <p class="prose">More services, workflows and roles, in one consistent experience. Pick a role and click through its journey.</p>
+        <div class="role-switch" role="group" aria-label="Choose a role">
+          <button type="button" class="on" aria-pressed="true" data-role="0">Project admin</button>
+          <button type="button" aria-pressed="false" data-role="1">Developer</button>
+        </div>
+        <div class="journeys switched">
+          <div class="role" role="group" aria-labelledby="role-admin">
+            <div class="role-head">
+              <h3 class="role-name" id="role-admin">Project admin</h3>
+              <p>Manages how automated jobs get access to other tools.</p>
+            </div>
+            <div class="viewer">
+            <div class="vstage panel pop">
+              <img class="on" data-step="0" src="./src/img/cloud/hub-tokens.svg" alt="Job authentication: a list of three tokens with their provider, who created them and when they expire; one is marked “Expires in 9 days”" width="1440" height="900" loading="lazy">
+              <img class="" data-step="1" src="./src/img/cloud/hub-add-token.svg" alt="The “Add token” dialog: tabs for a repository token and a CI server token, a hint on how to create one, fields for name, URL, API token and an optional expiry date, and the buttons Check token and Check &amp; add token" width="1440" height="900" loading="lazy">
+              <img class="" data-step="2" src="./src/img/cloud/hub-history.svg" alt="Project history: a table of settings changes grouped by day, with section, setting, action, the value before and after, and who made the change" width="1440" height="900" loading="lazy">
+              <button type="button" class="vnav prev" aria-label="Previous step">‹</button>
+              <button type="button" class="vnav next" aria-label="Next step">›</button>
+              <span class="vcount" aria-live="polite">1 / 3</span>
+            </div>
+            <ol class="vsteps">
+              <li><button type="button" class="vstep on" data-step="0" aria-current="step"><span class="lbl">Step 1</span><strong>See all tokens</strong><span class="vtext">All tokens in one list, expiring ones marked.</span></button></li>
+              <li><button type="button" class="vstep" data-step="1"><span class="lbl">Step 2</span><strong>Add a token</strong><span class="vtext">A short guide, and a check before saving.</span></button></li>
+              <li><button type="button" class="vstep" data-step="2"><span class="lbl">Step 3</span><strong>Track every change</strong><span class="vtext">Who changed what, before and after.</span></button></li>
+            </ol>
+          </div>
+          </div>
+          <div class="role" role="group" aria-labelledby="role-dev" hidden>
+            <div class="role-head">
+              <h3 class="role-name" id="role-dev">Developer</h3>
+              <p>Checks the project and follows a workflow run.</p>
+            </div>
+            <div class="viewer">
+            <div class="vstage panel pop">
+              <img class="on" data-step="0" src="./src/img/cloud/hub-dashboard.svg" alt="Project dashboard: quotas for team members and file storage, two services with their parallel builds and running jobs, and quick actions" width="1440" height="900" loading="lazy">
+              <img class="" data-step="1" src="./src/img/cloud/hub-runs.svg" alt="The Build service page: parallel builds 2 of 2, a Run workflow button, filters and a table of runs with status queued, running, failure or success, start time, runtime and creator" width="1440" height="900" loading="lazy">
+              <img class="" data-step="2" src="./src/img/cloud/hub-run-detail.svg" alt="A run in detail: status success, start time and total runtime, and its jobs and stages as a timeline" width="1440" height="900" loading="lazy">
+              <button type="button" class="vnav prev" aria-label="Previous step">‹</button>
+              <button type="button" class="vnav next" aria-label="Next step">›</button>
+              <span class="vcount" aria-live="polite">1 / 3</span>
+            </div>
+            <ol class="vsteps">
+              <li><button type="button" class="vstep on" data-step="0" aria-current="step"><span class="lbl">Step 1</span><strong>Check the overview</strong><span class="vtext">Quotas, services and running jobs at a glance.</span></button></li>
+              <li><button type="button" class="vstep" data-step="1"><span class="lbl">Step 2</span><strong>Find the run</strong><span class="vtext">All runs with their status, easy to filter.</span></button></li>
+              <li><button type="button" class="vstep" data-step="2"><span class="lbl">Step 3</span><strong>Follow the run</strong><span class="vtext">A timeline shows where time goes and what failed.</span></button></li>
+            </ol>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <figure class="panel pop fig-final">
-          <img src="./src/img/cloud/dashboard.jpg" alt="Project dashboard of “Service Hub”: project and service quotas with charts, quick actions, team members and the project’s services" width="2174" height="1228" loading="lazy">
-        </figure>
+    <section class="band sand">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no" aria-hidden="true">04 · Learnings</p>
+          <h2>What I <em>learned</em></h2>
+        </header>
+        <ul class="lessons">
+          <li class="lesson">
+            <div class="lesson-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6H11a3 3 0 0 1 0-6h6"/><path d="M17 3v6"/><path d="M17 3h4l-1.2 1.5L21 6h-4"/></svg></div>
+            <p class="lbl">Learning 1</p>
+            <h3>Map the whole journey first</h3>
+            <p>Mapping the workflow across all roles showed where teams got stuck, before we drew a single screen.</p>
+          </li>
+          <li class="lesson">
+            <div class="lesson-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10.5 8v4l3.5-2z"/></svg></div>
+            <p class="lbl">Learning 2</p>
+            <h3>Show it live, not in slides</h3>
+            <p>A live demo on an in-car tablet won stakeholders over faster than any presentation.</p>
+          </li>
+          <li class="lesson">
+            <div class="lesson-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="5" cy="10" r="2"/><path d="M1.5 18a3.5 3.5 0 0 1 4.5-3.3"/><circle cx="19" cy="10" r="2"/><path d="M22.5 18a3.5 3.5 0 0 0-4.5-3.3"/></svg></div>
+            <p class="lbl">Learning 3</p>
+            <h3>Build together, decide faster</h3>
+            <p>A one-week workshop with the international team took the admin dashboard from idea to feature.</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
@@ -161,13 +195,15 @@
   <footer class="foot">
     <div class="wrap">
       <nav class="pager" aria-label="Projects">
-        <a class="prev" href="release.html">Previous project</a>
-        <a class="next" href="ai.html">Next project</a>
+        <a class="prev" href="rollout.html">Previous project</a>
+        <a class="next" href="release.html">Next project</a>
       </nav>
       <p class="copy">© 2026 Janine Bauer</p>
     </div>
   </footer>
   <a class="to-top" href="#top" aria-label="Back to top">↑</a>
   <script type="module" src="./src/zoom.ts"></script>
+  <script type="module" src="./src/journeys.ts"></script>
+  <script type="module" src="./src/design.ts"></script>
 </body>
 </html>

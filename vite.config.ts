@@ -9,7 +9,7 @@ export default defineConfig({
     // Fonts and images stay files of their own instead of being inlined into the styles.
     assetsInlineLimit: 0,
     rollupOptions: {
-      input: ["index.html", "archive.html", "release.html", "cloud.html", "ai.html"],
+      input: ["index.html", "archive.html", "release.html", "cloud.html", "ai.html", "assistant.html", "rollout.html"],
     },
   },
 });

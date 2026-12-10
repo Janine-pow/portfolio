@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SpecMate: Why Context Beats UI – Janine Bauer</title>
+  <meta name="description" content="Case study: research on SpecMate, an agentic use case for writing ISO requirements, showed that the biggest barrier was missing context, not usability.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SpecMate: Why Context Beats UI – Janine Bauer">
+  <meta property="og:description" content="Case study: research on SpecMate, an agentic use case for writing ISO requirements, showed that the biggest barrier was missing context, not usability.">
+  <meta property="og:url" content="https://janine-pow.github.io/portfolio/assistant.html">
+  <meta property="og:image" content="https://janine-pow.github.io/portfolio/og.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="419">
+  <meta property="og:image:alt" content="Janine Bauer's portfolio: retro sunset hero with her portrait">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <script>document.documentElement.classList.add("clean")</script>
+  <!-- Colorful design is parked (see BACKLOG.md). To bring it back, replace the line above with:
+  <script>try{var d=new URLSearchParams(location.search).get("design")||localStorage.getItem("design");if(d!=="colorful")document.documentElement.classList.add("clean")}catch(e){}</script>
+  and set COLORFUL_ENABLED = true in src/design.ts. -->
+  <link rel="icon" href="./src/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/assistant.css">
+  <link rel="stylesheet" href="./src/ui.css">
+  <link rel="stylesheet" href="./src/clean.css">
+</head>
+<body class="case case-assistant" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">Janine</span><span class="brand-script">Portfolio</span></a>
+    <nav aria-label="Navigation"><a class="back" href="index.html#initiative">Back</a></nav>
+  </header>
+
+  <header class="case-hero">
+    <div class="case-hero-main">
+      <div class="case-art" aria-hidden="true"></div>
+      <div class="wrap case-hero-in">
+        <p class="case-kicker" aria-hidden="true">Case study</p>
+        <h1>SpecMate: Why Context Beats UI</h1>
+        <ul class="chips"><li>UX Research</li><li>AI Interaction Patterns</li><li>Product Strategy</li></ul>
+      </div>
+    </div>
+    <div class="meta-strip">
+      <div class="wrap">
+        <dl class="meta">
+          <div><dt>Users</dt><dd>~500–1,000</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Role</dt><dd>UX Designer &amp; Research Lead</dd></div>
+          <div><dt>My Team</dt><dd class="team">AI project team + 2 UX interns (mentored by me)</dd></div>
+        </dl>
+        <p class="ai-label"><span class="ai-pill">AI</span> Screens and illustrations on this page are abstracted recreations with sample data, generated with AI.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band light">
+      <div class="wrap">
+        <nav class="series" aria-label="Agentic use cases, a story in three parts">
+          <p class="lbl">Agentic use cases · a story in three parts</p>
+          <ol>
+            <li><a href="ai.html">UX Foundation</a></li>
+            <li><span aria-current="page">SpecMate</span></li>
+            <li><a href="rollout.html">Rollout</a></li>
+          </ol>
+        </nav>
+        <div class="panel pop summary">
+          <h2 class="panel-title">At a glance</h2>
+          <dl class="summary-grid">
+            <div><dt>Problem</dt><dd>A new kind of tool. How should engineers work with it?</dd></div>
+            <div><dt>What I did</dt><dd>Interaction patterns, then research with ~35 users.</dd></div>
+            <div class="result"><dt>Result</dt><dd>Missing context, not the UI, was the barrier.</dd></div>
+          </dl>
+        </div>
+        <p class="bridge">SpecMate was the first project built on the <a href="ai.html">UX foundation from Part 1</a>. Here is its full story.</p>
+      </div>
+    </section>
+    <section class="band sand">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no">01 · Evolution</p>
+          <h2>From text input to <em>plugin</em></h2>
+          <p class="sec-sub">Three stages, each driven by what users needed. Click through.</p>
+        </header>
+        <div class="viewer">
+          <div class="vstage panel pop contain">
+            <img class="on" data-step="0" src="./src/img/assistant/stage-text-input.svg" alt="Sample illustration: one text field, a Generate button and one result below it" width="640" height="400" loading="lazy">
+            <img class="" data-step="1" src="./src/img/assistant/stage-chat.svg" alt="Sample illustration: a chat where the assistant offers conversation starters, asks a follow-up question and marks an uncertain answer with “Not sure, please check”" width="640" height="400" loading="lazy">
+            <img class="" data-step="2" src="./src/img/assistant/stage-plugin.svg" alt="Sample illustration: a document with a requirements table, and a side panel of the assistant with suggestions and Insert buttons" width="640" height="400" loading="lazy">
+            <button type="button" class="vnav prev" aria-label="Previous stage">‹</button>
+            <button type="button" class="vnav next" aria-label="Next stage">›</button>
+            <span class="vcount" aria-live="polite">1 / 3</span>
+          </div>
+          <ol class="vsteps">
+            <li><button type="button" class="vstep on" data-step="0" aria-current="step"><span class="lbl">Stage 1</span><strong>Text input</strong><span class="vtext">One field, one result. Too rigid.</span></button></li>
+            <li><button type="button" class="vstep" data-step="1"><span class="lbl">Stage 2</span><strong>Guided chat</strong><span class="vtext">Asks follow-ups and leads the way. My patterns.</span></button></li>
+            <li><button type="button" class="vstep" data-step="2"><span class="lbl">Stage 3</span><strong>Plugin</strong><span class="vtext">Lives where users already work.</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="band dark">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no">02 · Research</p>
+          <h2>The UI wasn't the <em>problem</em></h2>
+        </header>
+<ul class="stats"><li><b><span class="count" data-to="1">1</span></b><span>expert review</span></li><li><b><span class="count" data-to="5">5</span></b><span>usability tests</span></li><li><b><span class="count" data-to="7">7</span></b><span>focus groups</span></li><li><b>~<span class="count" data-to="35">35</span></b><span>people</span></li></ul>
+<ul class="icards"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><strong>Separate tool</strong><span>breaks the working flow</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 15l-2 2a3 3 0 0 1-4-4l2-2M15 9l2-2a3 3 0 0 1 4 4l-2 2M8 8 6 6M16 16l2 2"/></svg></span><strong>Not connected</strong><span>results can't go where they're needed</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><strong>No own data</strong><span>answers stay too generic</span></li></ul>
+      </div>
+    </section>
+    <section class="band light">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-no">03 · Impact</p>
+          <h2>Fixing the cause, not the <em>symptoms</em></h2>
+        </header>
+<ul class="icards"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><strong>New focus</strong><span>integration and data access over UI polish</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><strong>Plugin</strong><span>backed by research, using users' own data</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></svg></span><strong>Rollout</strong><span>the basis for ~500–1,000 users</span></li></ul>
+        <p class="prose learned">What I learned: the biggest UX problem is often what the system knows, not the interface.</p>
+        <a class="next-part" href="rollout.html">
+          <span class="lbl">Next in this story · Part 3</span>
+          <strong>Rollout: Learning From Users After Launch</strong>
+          <span>How we kept learning, from 5 testers to 500–1,000 users.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <nav class="pager" aria-label="Projects">
+        <a class="prev" href="ai.html">Previous project</a>
+        <a class="next" href="rollout.html">Next project</a>
+      </nav>
+      <p class="copy">© 2026 Janine Bauer</p>
+    </div>
+  </footer>
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+  <script type="module" src="./src/zoom.ts"></script>
+  <script type="module" src="./src/journeys.ts"></script>
+  <script type="module" src="./src/reveal.ts"></script>
+  <script type="module" src="./src/tabs.ts"></script>
+  <script type="module" src="./src/design.ts"></script>
+</body>
+</html>

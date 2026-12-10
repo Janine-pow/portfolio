@@ -15,9 +15,14 @@
   <meta property="og:image:height" content="419">
   <meta property="og:image:alt" content="Janine Bauer's portfolio: retro sunset hero with her portrait">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#170b2b">
+  <meta name="theme-color" content="#ffffff">
+  <script>document.documentElement.classList.add("clean")</script>
+  <!-- Colorful design is parked (see BACKLOG.md). To bring it back, replace the line above with:
+  <script>try{var d=new URLSearchParams(location.search).get("design")||localStorage.getItem("design");if(d!=="colorful")document.documentElement.classList.add("clean")}catch(e){}</script>
+  and set COLORFUL_ENABLED = true in src/design.ts. -->
   <link rel="icon" href="./src/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./src/archive.css">
+  <link rel="stylesheet" href="./src/clean.css">
 </head>
 <body class="case case-archive" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +37,7 @@
       <div class="wrap case-hero-in">
         <p class="case-kicker" aria-hidden="true">Case study</p>
         <h1>Simplifying Software Archiving and Retrieval for Automotive Developers</h1>
-        <ul class="chips"><li>UX Strategy</li><li>Workflow Design</li><li>System Simplification</li></ul>
+        <ul class="chips"><li>Developer Tools</li><li>Workflow Design</li><li>Usability Testing</li></ul>
       </div>
     </div>
     <div class="meta-strip">
@@ -65,7 +70,7 @@
         <div class="cols">
           <div>
             <p class="prose">Developers spent up to an hour searching for archived ECU (engine control unit) software before they could begin debugging. The existing system had become difficult to navigate and no longer scaled with growing project complexity.</p>
-            <p class="prose">The redesign aims to create a scalable and reliable archive with an intuitive, <span class="nowrap">error-proof</span> workflow. The new system is designed to drastically reduce search times, boost developer confidence, and accelerate their ability to troubleshoot.</p>
+            <p class="prose">The goal was an archive that keeps up with growing projects, and a guided workflow that makes mistakes hard to make, so developers find the software they need quickly and can start debugging sooner.</p>
           </div>
           <div class="panel pop on-sand deliverables">
             <h3 class="panel-title">Deliverables</h3>
@@ -108,11 +113,11 @@
         </div>
 
         <figure class="panel pop journey">
-          <h4 class="panel-title">Complexity of the User Journey</h4>
+          <h3 class="panel-title">Complexity of the User Journey</h3>
           <div class="panel-body">
             <img src="./src/img/archive/user-journey.webp" alt="Whiteboard of the full user journey: a swimlane diagram across five roles with dozens of process steps and sticky notes, from preconditions and creating a project VM to archiving, retrieving, deleting and reusing it" width="1128" height="231" loading="lazy">
           </div>
-          <h4 class="panel-title mid">Simplified Version</h4>
+          <h3 class="panel-title mid">Simplified Version</h3>
           <div class="panel-body">
             <div class="flow">
               <div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create a new project VM</div>
@@ -140,7 +145,7 @@
         <p class="methods">Heuristic evaluation <span>✧</span> Prototype</p>
 
         <div class="panel pop on-sand issues">
-          <h4 class="panel-title">Top 3 Usability Issues from heuristic evaluation</h4>
+          <h3 class="panel-title">Top 3 Usability Issues from heuristic evaluation</h3>
           <ol class="panel-body">
             <li>
               <div class="head"><h5>Unclear Navigation</h5><span class="rule">Recognition better than Recall</span></div>
@@ -216,13 +221,14 @@
   <footer class="foot">
     <div class="wrap">
       <nav class="pager" aria-label="Projects">
-        <a class="prev" href="ai.html">Previous project</a>
-        <a class="next" href="release.html">Next project</a>
+        <a class="prev" href="release.html">Previous project</a>
+        <a class="next" href="ai.html">Next project</a>
       </nav>
       <p class="copy">© 2026 Janine Bauer</p>
     </div>
   </footer>
   <a class="to-top" href="#top" aria-label="Back to top">↑</a>
   <script type="module" src="./src/zoom.ts"></script>
+  <script type="module" src="./src/design.ts"></script>
 </body>
 </html>

@@ -1,0 +1,370 @@
+/* The second design: "clean". White pages, one blue accent, one typeface (Plex Sans), thin lines,
+   no shadows, tilts, grain or sunsets. Everything is scoped to <html class="clean">, so the colorful
+   design (style.css) is untouched when the class is off. The design switch itself is at the end. */
+
+/* ---------- Tokens ---------- */
+html.clean {
+  --c-bg: #ffffff;
+  --c-alt: #f6f6f4;
+  --c-ink: #141414;
+  --c-ink-2: #5c5c5c;
+  --c-line: #e4e4e0;
+  --c-line-2: #cfcfca;
+  --c-accent: #c2336e;
+  --c-accent-soft: #fdeaf2;
+
+  --night: var(--c-bg); --night-2: var(--c-bg); --plum: var(--c-alt); --plum-2: transparent;
+  --magenta: var(--c-accent); --magenta-ink: var(--c-accent); --coral: var(--c-accent); --orange: var(--c-accent);
+  --sun: var(--c-accent); --teal: var(--c-accent); --sky: var(--c-accent);
+  --cream: var(--c-bg); --sand: var(--c-alt); --paper: var(--c-bg);
+  --ink: var(--c-ink); --ink-2: var(--c-ink-2); --text: var(--c-ink); --muted: var(--c-ink-2);
+  --line-dark: var(--c-line); --line-light: var(--c-line);
+  --radius: 12px;
+  --display: var(--body); --script: var(--body);
+  --grain: none;
+}
+/* The case studies set their own accent on <body>; the clean design keeps one. */
+html.clean body { --accent: var(--c-accent); --accent-deep: var(--c-accent); --sun-top: var(--c-accent); background: var(--c-bg); color: var(--c-ink); }
+html.clean ::selection { background: var(--c-accent-soft); color: var(--c-ink); }
+html.clean :focus-visible { outline-color: var(--c-accent); }
+html.clean .skip { background: var(--c-ink); color: #fff; }
+
+/* No grain, tilts or hard shadows anywhere */
+html.clean .band::after, html.clean .hero::after, html.clean .foot::after, html.clean .hero::before,
+html.clean .case-hero-main::before, html.clean .hero-art, html.clean .case-art { display: none; }
+html.clean *, html.clean *::before, html.clean *::after { text-shadow: none !important; }
+html.clean :is(.panel.pop, .btn-big, .poster, .poster.wide, .kpi.hot, .screens .panel, .bubble, .articles .tile,
+  .to-top, .portrait, .lightbox img, .gallery li, .moment) { box-shadow: none; }
+html.clean :is(.posters .poster:nth-child(n), .poster.wide, .gallery li:nth-child(n), .moment:nth-child(n),
+  .portrait, .intro-art, .sec-head h2 em, .foot .claim em, .brand-script, .case-kicker, .h1-script) { transform: none; }
+
+/* ---------- Type: one family, weight instead of capitals ---------- */
+html.clean :is(h1, h2, h3, h4, h5, .h3, .playbook li, .flow .step, .pager a, .legend b, .kpi dd, .persona-name,
+  .dive .num, .chart .big, .foot .claim, .brand-mark, .persona h4) {
+  font-family: var(--body); font-weight: 600; text-transform: none; letter-spacing: -.015em;
+}
+html.clean .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.1; color: var(--c-ink); }
+html.clean .sec-head h2 em, html.clean .foot .claim em {
+  font: inherit; color: var(--c-accent); margin: 0; letter-spacing: inherit;
+}
+html.clean .about .sec-head h2 .star { display: none; }
+html.clean .sec-no, html.clean .light .sec-no, html.clean .sand .sec-no, html.clean .tape .sec-no { color: var(--c-ink-2); letter-spacing: .12em; }
+html.clean .sec-sub, html.clean .prose, html.clean .dark .prose { color: var(--c-ink-2); }
+html.clean .h3 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
+html.clean :is(.tile h3, .tile h4) { font-size: 1.2rem; line-height: 1.25; }
+html.clean .methods { border-top: 1px solid var(--c-line-2); color: var(--c-ink-2); }
+html.clean .lbl, html.clean .dark .lbl { color: var(--c-ink-2); }
+
+/* ---------- Surfaces ---------- */
+html.clean :is(.light, .cast, .dark, .home .paintings) { background: var(--c-bg); color: var(--c-ink); }
+html.clean :is(.sand, .tape, .about, .case .dark) { background: var(--c-alt); color: var(--c-ink); }
+html.clean .band { border-top: 1px solid var(--c-line); }
+html.clean a, html.clean :is(.light, .sand) a { color: var(--c-accent); }
+html.clean .topbar .brand, html.clean a.poster, html.clean a.poster:hover, html.clean a.next-part, html.clean .series a { color: var(--c-ink); }
+
+/* ---------- Top bar ---------- */
+html.clean .topbar { background: rgba(255, 255, 255, .86); border-bottom: 1px solid var(--c-line); }
+html.clean .brand, html.clean .brand:hover { color: var(--c-ink); }
+html.clean .brand-mark { font-size: 1.05rem; letter-spacing: -.01em; }
+html.clean .brand-script { font: 400 1.05rem/1 var(--body); color: var(--c-ink-2); }
+html.clean .topbar nav a { font: 500 .86rem/1 var(--body); letter-spacing: 0; text-transform: none; color: var(--c-ink-2); }
+html.clean .topbar nav a:hover, html.clean .topbar nav a:focus-visible { background: var(--c-alt); color: var(--c-ink); }
+html.clean .topbar .back { color: var(--c-ink); border-color: var(--c-line-2); }
+
+/* ---------- Chips and buttons ---------- */
+html.clean :is(.chips li, .chip) {
+  font: 500 .76rem/1.2 var(--body); letter-spacing: 0; text-transform: none;
+  background: var(--c-alt); color: var(--c-ink-2); border: 0; padding: 6px 11px;
+}
+html.clean .case-hero .chips li:first-child { background: var(--c-accent-soft); color: var(--c-accent); }
+html.clean .btn { font: 600 .92rem/1 var(--body); letter-spacing: 0; text-transform: none; }
+html.clean .btn-big, html.clean :is(.light, .sand) a.btn-big { background: var(--c-ink); color: #fff; }
+html.clean .btn-big:hover, html.clean :is(.light, .sand) a.btn-big:hover { background: var(--c-accent); color: #fff; transform: none; box-shadow: none; }
+html.clean .btn-ghost { font: 600 .92rem var(--body); letter-spacing: 0; text-transform: none; color: var(--c-ink); }
+html.clean .btn-ghost:hover { color: var(--c-accent); }
+
+/* ---------- Home: hero ---------- */
+html.clean .hero { min-height: 0; background: var(--c-bg); color: var(--c-ink); }
+html.clean .hero-in { padding: clamp(72px, 12vw, 150px) 24px clamp(56px, 8vw, 96px); }
+html.clean .h1-big { font: 500 1rem/1 var(--body); letter-spacing: 0; text-transform: none; color: var(--c-ink-2); opacity: 1; }
+html.clean .h1-script {
+  font: 600 clamp(3.6rem, 9vw, 6.6rem)/1 var(--body); letter-spacing: -.045em; color: var(--c-ink); margin: 10px 0 0; padding: 0;
+}
+html.clean .hero-copy .role { display: flex; align-items: center; gap: 14px; font: 500 clamp(1.5rem, 2.6vw, 2.1rem)/1.2 var(--body); letter-spacing: -.01em; text-transform: none; color: var(--c-ink-2); margin-top: 10px; }
+html.clean .hero-copy .role::before { content: ""; width: 36px; height: 3px; border-radius: 2px; background: var(--c-accent); }
+html.clean .lede { color: var(--c-ink-2); font-size: clamp(1.05rem, 1.6vw, 1.22rem); max-width: 600px; }
+html.clean .hero .chips li { background: transparent; border: 1px solid var(--c-line-2); }
+html.clean .portrait { border: 0; background: var(--c-alt); width: clamp(200px, 22vw, 270px); }
+
+/* ---------- Home: project cards ---------- */
+html.clean .posters { gap: 24px; }
+html.clean .poster {
+  background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--radius); padding: 0 0 24px; overflow: hidden;
+  transition: border-color .2s ease, transform .2s ease;
+}
+html.clean .poster > :not(.poster-art), html.clean .poster.wide .poster-text > * { margin-left: 22px; margin-right: 22px; }
+html.clean .posters .poster:hover, html.clean .posters .poster:focus-visible,
+html.clean .poster.wide:hover, html.clean .poster.wide:focus-visible { transform: translateY(-3px); border-color: var(--c-line-2); }
+html.clean .poster-art { border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; background: var(--c-alt); }
+html.clean .poster-no { color: var(--c-ink-2); }
+html.clean .poster .chips { margin-top: 20px; }
+html.clean .poster h3 { font-size: 1.22rem; line-height: 1.3; margin-top: 14px; }
+html.clean .poster p { color: var(--c-ink-2); font-size: .95rem; }
+html.clean .poster:hover h3 { color: var(--c-accent); }
+html.clean .poster-go { font: 600 .88rem/1 var(--body); color: var(--c-accent); }
+html.clean .poster-go::before { content: "View case study →"; display: inline; width: auto; height: auto; background: none; color: inherit; }
+html.clean .poster:hover .poster-go::before { background: none; }
+html.clean .poster.wide { padding: 0; gap: 0; }
+html.clean .poster.wide .poster-art { aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid var(--c-line); }
+html.clean .poster.wide .poster-text { padding: 26px 0 28px; }
+html.clean .poster.wide .poster-text > * { margin-left: 30px; margin-right: 30px; }
+html.clean .poster.wide h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+
+/* ---------- Home: paintings, about ---------- */
+html.clean .gallery li { padding: 0; background: none; border-radius: 10px; overflow: hidden; }
+html.clean .gallery li:hover { transform: none; }
+html.clean .gallery img { border-radius: 0; }
+html.clean .about-text { color: var(--c-ink-2); }
+html.clean .playbook li {
+  background: var(--c-bg); border: 1px solid var(--c-line); font-size: 1.02rem; line-height: 1.4; letter-spacing: -.005em; align-items: baseline;
+}
+html.clean .playbook li::before { font: 600 .8rem/1 var(--mono); color: var(--c-accent); min-width: 1.8em; }
+html.clean .site-note { border-top-color: var(--c-line); color: var(--c-ink-2); }
+
+/* ---------- Footer ---------- */
+html.clean .foot { background: var(--c-bg); color: var(--c-ink-2); border-top: 1px solid var(--c-line); }
+html.clean .foot .claim { color: var(--c-ink); font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.15; }
+html.clean .foot-links a { font: 600 .9rem/1 var(--body); letter-spacing: 0; text-transform: none; color: var(--c-ink); border: 1px solid var(--c-line-2); }
+html.clean .foot-links a:hover, html.clean .foot-links a:focus-visible { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+html.clean .copy { color: var(--c-ink-2); }
+html.clean .pager a { color: var(--c-ink); font-size: 1.02rem; border: 1px solid var(--c-line-2); }
+html.clean .pager a:hover { color: var(--c-accent); }
+html.clean .pager a::before, html.clean .pager .next::after { background: var(--c-alt); color: var(--c-ink); }
+html.clean .to-top { background: var(--c-bg); color: var(--c-ink); border: 1px solid var(--c-line-2); }
+html.clean .to-top:hover { color: var(--c-accent); }
+
+/* ---------- Case studies: hero ---------- */
+html.clean .case-hero, html.clean .case-hero-main { background: var(--c-bg); color: var(--c-ink); }
+html.clean .case-kicker { font: 600 .78rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c-accent); margin: 0 0 16px; }
+html.clean .case-hero h1 { color: var(--c-ink); font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.1; letter-spacing: -.03em; max-width: 17em; }
+html.clean .meta-strip { border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+html.clean .meta > div { border-right-color: var(--c-line); }
+html.clean .meta dt { color: var(--c-ink-2); }
+html.clean .meta dd { color: var(--c-ink); }
+
+/* ---------- Panels, tiles, numbers ---------- */
+html.clean .panel { border: 1px solid var(--c-line); background: var(--c-bg); }
+html.clean :is(.panel.on-sand, .light .panel.on-sand, .sand .panel.on-sand) { background: var(--c-bg); }
+html.clean .panel-title, html.clean .sand .panel-title {
+  font: 600 .74rem/1.4 var(--mono); background: var(--c-alt); border-bottom: 1px solid var(--c-line); color: var(--c-ink-2);
+}
+html.clean .panel-title.mid { border-top: 1px solid var(--c-line); }
+html.clean .panel figcaption { border-top: 1px solid var(--c-line); }
+html.clean .summary-grid > div { border-left: 1px solid var(--c-line); }
+html.clean .summary-grid > div:first-child { border-left: 0; }
+html.clean .summary-grid dt { color: var(--c-accent); }
+html.clean .summary-grid .result { background: var(--c-accent-soft); }
+html.clean :is(.tile, .sand .tile, .panel .tile, .kpi, .persona, .articles .tile, .takeaways .tile) { background: var(--c-bg); border: 1px solid var(--c-line); }
+html.clean .kpi dd { font-size: clamp(2.6rem, 5vw, 3.6rem); letter-spacing: -.04em; }
+html.clean .kpi.hot { background: var(--c-ink); color: #fff; }
+html.clean .kpi.hot dt { color: rgba(255, 255, 255, .72); }
+html.clean .ticks li::before, html.clean .dark .ticks li::before { color: var(--c-accent); }
+html.clean .ticks li { border-top-color: var(--c-line); }
+
+/* ---------- Case studies: page pieces ---------- */
+/* archive */
+html.clean .persona img { border: 1px solid var(--c-line); }
+html.clean .persona p { color: var(--c-ink-2); }
+html.clean .flow .step { background: var(--c-bg); color: var(--c-ink); border: 1px solid var(--c-line); font-size: 1rem; line-height: 1.3; }
+html.clean .flow .step.optional { border: 1px dashed var(--c-line-2); }
+html.clean .flow .arrow { height: 1px; background: var(--c-line-2); }
+html.clean .flow .arrow::after { border-color: var(--c-line-2); border-width: 1px 1px 0 0; top: -4px; width: 8px; height: 8px; }
+html.clean .issues li::before { background: var(--c-alt); color: var(--c-ink); font: 600 1rem/40px var(--body); }
+html.clean .issues .rule { font: 500 .74rem/1.2 var(--body); letter-spacing: 0; text-transform: none; border: 1px solid var(--c-line-2); background: var(--c-bg); }
+html.clean .screens .note { border-left: 2px solid var(--c-accent); color: var(--c-ink-2); }
+html.clean .results .lbl { color: var(--c-ink-2); }
+/* release */
+html.clean .bubble { background: var(--c-alt); border: 1px solid var(--c-line); font-weight: 500; }
+html.clean .persona-text { color: var(--c-ink-2); }
+html.clean .insights .tile h4::after { height: 2px; width: 28px; background: var(--c-accent); }
+html.clean :is(.logo-panel, .brand-col.shots img, .compare) { border: 1px solid var(--c-line); }
+html.clean .plot .line.l0 { border-top: 1px solid var(--c-ink); }
+html.clean .bar { background: var(--c-alt); }
+html.clean .bar i { border: 0; background-image: none; }
+html.clean .bar.old i, html.clean .legend li::before { background-color: var(--c-line-2); }
+html.clean .bar.new i, html.clean .legend li.new::before { background-color: var(--c-accent); }
+html.clean .legend li::before { border: 0; }
+/* cloud */
+html.clean .phase::after { height: 1px; background: var(--c-line); }
+html.clean .moment { background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--radius); padding: 0 0 20px; overflow: hidden; }
+html.clean .moment-art { border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; }
+html.clean .moment h3 { font-size: 1.15rem; margin: 16px 20px 8px; }
+html.clean .moment figcaption { margin: 0 20px; color: var(--c-ink-2); }
+/* ai */
+html.clean .intro-art { border-radius: var(--radius); }
+html.clean .callout { background: var(--c-alt); border: 0; border-left: 3px solid var(--c-accent); }
+html.clean .dive { border-top: 1px solid var(--c-line); }
+html.clean .dive .num { color: var(--c-accent); font-size: 3.4rem; letter-spacing: -.05em; }
+html.clean .takeaways svg { background: var(--c-accent-soft); stroke: var(--c-accent); }
+
+/* ---------- Lightbox ---------- */
+html.clean .lightbox { background: rgba(255, 255, 255, .95); }
+html.clean .lightbox img { border: 1px solid var(--c-line); }
+
+@media (max-width: 980px) {
+  html.clean .poster.wide .poster-art { height: auto; aspect-ratio: 3 / 2; border-right: 0; border-bottom: 1px solid var(--c-line); }
+}
+@media (max-width: 760px) {
+  html.clean .summary-grid > div { border-left: 0; border-top: 1px solid var(--c-line); }
+  html.clean .summary-grid > div:first-child { border-top: 0; }
+  html.clean .portrait { width: 140px; box-shadow: none; }
+  html.clean .flow .arrow { width: 1px; height: 26px; }
+  html.clean .flow .arrow::after { right: -4px; top: auto; bottom: 0; transform: rotate(135deg); }
+}
+@media (max-width: 640px) {
+  html.clean .hero-in { padding: 40px 16px 48px; }
+  html.clean .poster > :not(.poster-art), html.clean .poster.wide .poster-text > * { margin-left: 18px; margin-right: 18px; }
+}
+
+/* ---------- Colorful touches, toned down ----------
+   Borrowed from the colorful design, kept calm: each project keeps its own colour (deeper, so text
+   stays readable on white), the portrait gets a thin sunset ring, the hero a soft warm glow and the
+   footer the plum night sky with a sunset line. */
+html.clean .case-archive, html.clean a.poster[href="archive.html"] { --c-accent: #0a6f67; --c-accent-soft: #e3f4f1; }
+html.clean .case-release, html.clean a.poster[href="release.html"] { --c-accent: #2f5bd3; --c-accent-soft: #eaf0fd; }
+html.clean .case-cloud, html.clean a.poster[href="cloud.html"] { --c-accent: #6b3fc0; --c-accent-soft: #f0eafa; }
+html.clean .case-ai, html.clean a.poster[href="ai.html"] { --c-accent: #a15c00; --c-accent-soft: #fbf4e8; }
+html.clean .case-assistant, html.clean a.poster[href="assistant.html"] { --c-accent: #c2334d; --c-accent-soft: #fdf0f2; }
+html.clean .case-rollout, html.clean a.poster[href="rollout.html"] { --c-accent: #0e7490; --c-accent-soft: #e4f3f7; }
+/* Re-resolve the colorful names against the project colour on the element that sets it. */
+html.clean :is(body.case, a.poster) {
+  --accent: var(--c-accent); --accent-deep: var(--c-accent); --sun-top: var(--c-accent);
+  --magenta: var(--c-accent); --magenta-ink: var(--c-accent); --coral: var(--c-accent); --orange: var(--c-accent);
+  --sun: var(--c-accent); --teal: var(--c-accent); --sky: var(--c-accent); --sand: var(--c-accent-soft);
+}
+html.clean a.poster { border-top: 3px solid var(--c-accent); }
+html.clean a.poster .poster-art { background: var(--c-accent-soft); }
+html.clean a.poster .poster-no { color: var(--c-accent); }
+
+/* Hero: soft warm glow and a sunset ring around the portrait */
+html.clean .home .hero {
+  background:
+    radial-gradient(55% 70% at 88% 8%, rgba(255, 154, 82, .13), transparent 70%),
+    radial-gradient(45% 60% at 70% 0%, rgba(255, 61, 139, .07), transparent 70%),
+    var(--c-bg);
+}
+html.clean .portrait {
+  padding: 4px; background: linear-gradient(140deg, #ffc94d 0%, #ff8a5b 45%, #d6336c 100%);
+}
+html.clean .portrait img { border-radius: 50%; border: 4px solid var(--c-bg); }
+
+/* Case heroes: a hairline in the project colour */
+html.clean .case-hero { border-bottom: 3px solid var(--c-accent); }
+html.clean .kpi.hot { background: #1c1030; }
+
+/* Footer: the plum night sky with a sunset line */
+html.clean .foot {
+  background: #1c1030; color: #cbbfd8; border-top: 0; position: relative;
+}
+html.clean .foot::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 3px;
+  background: linear-gradient(90deg, #ffc94d, #ff8a5b 40%, #d6336c 75%, #6a3fb5);
+}
+html.clean .foot .claim { color: #fff; }
+html.clean .foot .claim em {
+  background: linear-gradient(90deg, #ffc94d, #ff8a5b 50%, #ff6fa3); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html.clean .foot-links a { color: #fff; border-color: rgba(255, 255, 255, .28); }
+html.clean .foot-links a:hover, html.clean .foot-links a:focus-visible { background: #fff; border-color: #fff; color: #1c1030; }
+html.clean .foot .copy { color: #a99bb8; }
+html.clean .foot .pager a { color: #fff; border-color: rgba(255, 255, 255, .28); }
+html.clean .foot .pager a:hover { color: #ffb38a; }
+html.clean .foot .pager a::before, html.clean .foot .pager .next::after { background: rgba(255, 255, 255, .1); color: #fff; }
+
+/* Case header with a picture on the right (clean only): a soft wash of the project colour */
+html:not(.clean) .case-hero-pic { display: none; }
+html.clean .case-hero-main:has(.case-hero-pic) { background: linear-gradient(160deg, var(--c-accent-soft) 0%, var(--c-bg) 75%); }
+html.clean .case-hero-in:has(.case-hero-pic) {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 64px); align-items: center;
+}
+html.clean .case-hero-in:has(.case-hero-pic) > :not(.case-hero-pic) { grid-column: 1; }
+html.clean .case-hero-pic { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+html.clean .case-hero-pic img {
+  width: 100%; border: 1px solid var(--c-line); border-radius: 10px; box-shadow: 0 24px 48px -18px rgba(20, 40, 70, .28);
+}
+@media (max-width: 860px) {
+  html.clean .case-hero-in:has(.case-hero-pic) { grid-template-columns: 1fr; }
+  html.clean .case-hero-pic { grid-column: 1; grid-row: auto; margin-top: 36px; }
+}
+/* Release Wave personas: no frames around the avatars and speech bubbles */
+html.clean .case-release .persona img, html.clean .case-release .bubble { border: 0; }
+html.clean .case-release .persona { border: 0; background: transparent; }
+
+/* Text written for one design only */
+html:not(.clean) .for-clean, html.clean .for-colorful { display: none; }
+
+/* ---------- The design switch (both designs) ---------- */
+.design-switch {
+  position: fixed; left: 20px; bottom: 20px; z-index: 60; display: flex; gap: 2px; padding: 4px;
+  background: rgba(23, 11, 43, .88); border: 1px solid rgba(255, 243, 224, .2); border-radius: 999px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.design-switch button {
+  font: 600 .7rem/1 "Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase;
+  border: 0; border-radius: 999px; padding: 9px 13px; cursor: pointer; background: transparent; color: #c7b3d9;
+}
+.design-switch button[aria-pressed="true"] { background: #ffd84d; color: #170b2b; }
+html.clean .design-switch { background: rgba(255, 255, 255, .92); border-color: #e4e4e0; box-shadow: 0 4px 16px rgba(0, 0, 0, .06); }
+html.clean .design-switch button { font: 600 .78rem/1 var(--body); letter-spacing: 0; text-transform: none; color: #5c5c5c; }
+html.clean .design-switch button[aria-pressed="true"] { background: #141414; color: #fff; }
+@media (max-width: 640px) { .design-switch { left: 12px; bottom: 12px; } }
+@media print { .design-switch { display: none; } }
+html.clean .panel-body > .compare { border: 0; border-radius: 0; }
+@media (min-width: 861px) { html.clean .posters.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Portrait stays to the right of the text at every screen size, only smaller */
+@media (max-width: 860px) {
+  html.clean .hero-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; }
+  html.clean .portrait { order: 0; margin: 0; align-self: start; margin-top: 18px; width: clamp(96px, 26vw, 200px); }
+}
+
+/* ===== One spacing scale for every page =====
+   16 = an intro line to its block · 32 = sibling blocks · 48 = section heading to content
+   64 = sub-heading, next-part link, story group · 80 = a new heading inside the same band */
+html.clean { --sp-1: 16px; --sp-2: clamp(24px, 2.6vw, 32px); --sp-3: clamp(32px, 3.6vw, 48px); --sp-4: clamp(44px, 4.8vw, 64px); --sp-5: clamp(56px, 6vw, 80px); }
+html.clean main .band:not(.paintings) > .wrap > * { margin-top: 0; margin-bottom: 0; }
+html.clean main .band:not(.paintings) > .wrap > * + * { margin-top: var(--sp-2); }
+html.clean main .band > .wrap > .sec-head + * { margin-top: var(--sp-3); }
+html.clean main .band:not(.paintings) > .wrap > :is(.prose, .role-switch, .layer-line) + * { margin-top: var(--sp-1); }
+html.clean main .band:not(.paintings) > .wrap > * + :is(.h3, h3) { margin-top: var(--sp-4); }
+html.clean main .band:not(.paintings) > .wrap > :is(.h3, h3) + * { margin-top: var(--sp-1); }
+html.clean main .band:not(.paintings) > .wrap > * + :is(.next-part, .group-agentic) { margin-top: var(--sp-4); }
+html.clean main .band:not(.paintings) > .wrap > * + :is(.sec-head, .bridge) { margin-top: var(--sp-5); }
+html.clean .group-agentic > .group-head { margin-bottom: var(--sp-3); }
+/* One card style: 24px padding, 16px corners, 16px between cards */
+html.clean :is(.bgoals, .icards, .lessons, .stats, .principles) { gap: 16px; }
+html.clean :is(.bgoals > *, .icards > li, .icards > div, .lessons > li, .lessons > div, .stats > *, .principles > li) { padding: 24px; border-radius: 16px; }
+html.clean .summary-grid > div { padding: 24px; }
+@media (max-width: 760px) {
+  html.clean :is(.bgoals > *, .icards > li, .icards > div, .lessons > li, .lessons > div, .stats > *, .principles > li, .summary-grid > div) { padding: 20px; }
+}
+
+/* ===== Hero: very light motion =====
+   Text rises in one line after another, the accent line draws in, the photo settles,
+   and the colour ring turns slowly. Nothing moves for people who ask for less motion. */
+@property --ring-angle { syntax: "<angle>"; inherits: false; initial-value: 140deg; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes hero-settle { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes hero-line { from { width: 0; } to { width: 36px; } }
+@keyframes ring-turn { to { --ring-angle: 500deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.clean .home .hero-copy > * { animation: hero-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  html.clean .home .hero-copy > :nth-child(2) { animation-delay: .08s; }
+  html.clean .home .hero-copy > :nth-child(3) { animation-delay: .16s; }
+  html.clean .home .hero-copy > :nth-child(4) { animation-delay: .24s; }
+  html.clean .home .hero-copy > :nth-child(5) { animation-delay: .32s; }
+  html.clean .home .hero-copy .role::before { animation: hero-line .6s .35s cubic-bezier(.2, .7, .2, 1) both; }
+  html.clean .home .portrait {
+    background: linear-gradient(var(--ring-angle), #ffc94d 0%, #ff8a5b 45%, #d6336c 100%);
+    animation: hero-settle .9s .15s cubic-bezier(.2, .7, .2, 1) both, ring-turn 16s 1s linear infinite;
+  }
+}

@@ -1,0 +1,50 @@
+@import "./style.css";
+
+/* Only for assistant.html. */
+.case-assistant { --accent: var(--coral); --accent-deep: var(--magenta); --sky-1: #3a1550; --sky-2: #8a2c5e; --sun-top: #ffd0b0; }
+
+
+/* Evolution: three stages in a row, an arrow between them */
+.evolution { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; }
+.stage { position: relative; }
+.stage + .stage::before {
+  content: "→"; position: absolute; left: -34px; top: 22%; font: 600 1.4rem/1 var(--mono); color: var(--magenta-ink);
+}
+.stage .lbl { margin: 18px 0 6px; color: var(--magenta-ink); }
+.stage h3 { font: 400 1.5rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.stage p { font-size: .98rem; line-height: 1.55; margin-top: 8px; }
+.stage .chips { margin-top: 14px; gap: 6px; }
+.stage .chips li { font-size: .64rem; padding: 5px 9px; }
+
+/* Research */
+.research { margin-top: 36px; }
+.mentor .lbl { margin-bottom: 8px; color: var(--magenta-ink); }
+
+/* Insights and the quote */
+.insights { margin-top: 32px; }
+.insights .tile { background: var(--cream); }
+.insights .lbl { color: var(--magenta-ink); margin-bottom: 10px; }
+.quote { margin: 44px 0 0; max-width: 820px; padding-left: 24px; border-left: 4px solid var(--accent); }
+.quote p { font: italic 400 clamp(1.2rem, 2.2vw, 1.5rem)/1.45 var(--body); }
+.quote footer { margin-top: 12px; font: 600 .74rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.impact { max-width: 820px; }
+.learned { font-size: 1.25rem; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .evolution { grid-template-columns: 1fr; gap: 48px; max-width: 520px; }
+  .stage + .stage::before { content: "↓"; left: 0; top: -38px; }
+}
+
+/* The clean design */
+html.clean .stage h3 { font: 600 1.2rem/1.25 var(--body); text-transform: none; letter-spacing: -.01em; }
+html.clean .stage + .stage::before { color: var(--c-line-2); font-family: var(--body); }
+html.clean .stage .chips li { font-size: .74rem; }
+html.clean .quote { border-left: 2px solid var(--c-accent); }
+html.clean .quote footer { color: var(--c-ink-2); }
+
+/* Sample illustrations for the three stages */
+.stage-art { border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: #f7f5f8; }
+.stage-art img { width: 100%; display: block; margin: 0; }
+.evolution + .ai-note { padding: 14px 0 0; }
+html.clean .stage-art { border: 1px solid var(--c-line); }
