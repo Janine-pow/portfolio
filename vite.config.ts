@@ -9,7 +9,8 @@ export default defineConfig({
     // Fonts and images stay files of their own instead of being inlined into the styles.
     assetsInlineLimit: 0,
     rollupOptions: {
-      input: ["index.html", "archive.html", "release.html", "cloud.html", "ai.html", "assistant.html", "rollout.html"],
+      // archive.html is kept in the repository but left out of the build, so it is not published.
+      input: ["index.html", "release.html", "cloud.html", "ai.html", "assistant.html", "rollout.html"],
     },
   },
 });
