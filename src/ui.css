@@ -146,3 +146,8 @@ html.clean .bgoals li { background: var(--c-accent-soft); }
   .icards li:hover { transform: none; }
 }
 .icards + .learned, .stats + .icards { margin-top: 20px; } .layer-line + .h3.phase { margin-top: 48px; }
+
+/* Source line under a tab panel: what a framework is based on */
+.tp-src { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--c-line, rgba(0,0,0,.1)); font-size: .86rem; line-height: 1.5; color: var(--c-ink-2, var(--ink-2)); max-width: 70ch; }
+.tp-src span { display: inline-block; margin-right: 6px; font: 600 .68rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c-accent, var(--accent-deep)); }
+html:not(.clean) .dark .tp-src { color: rgba(255, 255, 255, .78); border-top-color: rgba(255, 255, 255, .16); }
