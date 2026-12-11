@@ -680,3 +680,13 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--c-accent, var(--magenta-
 .paintings .gallery li.work:last-child:nth-child(3n+1) { grid-column: 2; }
 @media (max-width: 860px) { .paintings .gallery li.work:last-child:nth-child(3n+1) { grid-column: auto; } .paintings .gallery li.work:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .label .desc { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,.08); color: #2a2522; }
+
+/* Side project: UX Chunks slides */
+.chunks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.chunks li { margin: 0; }
+.chunks img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.08); }
+@media (max-width: 1000px) { .chunks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .chunks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+  .chunks li { flex: 0 0 72%; scroll-snap-align: start; }
+}

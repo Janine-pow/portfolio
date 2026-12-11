@@ -1,6 +1,6 @@
 // Click a screenshot or a painting to see it large. Only images shown clearly smaller than their file
 // get the zoom.
-for (const img of document.querySelectorAll<HTMLImageElement>(".case main img, .gallery img")) {
+for (const img of document.querySelectorAll<HTMLImageElement>(".case main img, .gallery img, .chunks img")) {
   if (img.closest(".viewer")) continue; // journey viewers advance on click instead
   const mark = () => {
     if (img.naturalWidth > img.clientWidth * 1.25 && img.naturalWidth >= 500) {
