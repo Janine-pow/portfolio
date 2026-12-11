@@ -725,6 +725,12 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--c-accent, var(--magenta-
 .dog .spine { fill: none; stroke: #7e4a22; stroke-width: 2.5; stroke-linecap: round; opacity: .35; }
 .dog .paw { fill: #d9a26a; }
 .dog .skull { fill: url(#dog-head); }
+.dog .muzzle { fill: #b9783c; }
+/* The muzzle hides behind the head and peeks out over it when the dog looks up */
+.dog .sit .snout { transform: translateY(-1px); }
+.dog.wait .sit .snout { transform: translateY(4px); }
+.dog.go .sit .snout { transform: translateY(4px); animation: dog-snout 1s ease-in-out 5.3s forwards; }
+@keyframes dog-snout { to { transform: translateY(-1px); } }
 .dog .walk { opacity: 0; }
 .dog .walk .leg { transform-box: fill-box; transform-origin: 50% 5%; }
 .dog .walk .tail { transform-origin: 17px 30px; }
