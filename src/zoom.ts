@@ -32,14 +32,61 @@ for (const img of document.querySelectorAll<HTMLImageElement>(".case main img, .
     big.src = img.currentSrc || img.src;
     big.alt = img.alt;
     box.append(big);
+
+    // A slide series (UX Chunks): click the slide, use the arrows or the buttons to step through it.
+    const series = img.closest(".chunks")
+      ? [...img.closest(".chunks")!.querySelectorAll<HTMLImageElement>("img")]
+      : null;
+    let index = series ? series.indexOf(img) : 0;
+    let counter: HTMLElement | null = null;
+    const show = (i: number) => {
+      if (!series) return;
+      index = (i + series.length) % series.length;
+      const s = series[index];
+      big.src = s.currentSrc || s.src;
+      big.alt = s.alt;
+      box.setAttribute("aria-label", s.alt);
+      if (counter) counter.textContent = `${index + 1} / ${series.length}`;
+    };
+    if (series) {
+      box.classList.add("series");
+      const button = (cls: string, label: string, text: string, go: () => void) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `lb-btn ${cls}`;
+        b.setAttribute("aria-label", label);
+        b.textContent = text;
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          go();
+        });
+        box.append(b);
+        return b;
+      };
+      button("lb-prev", "Previous slide", "←", () => show(index - 1));
+      button("lb-next", "Next slide", "→", () => show(index + 1));
+      button("lb-close", "Close", "×", () => close());
+      counter = document.createElement("p");
+      counter.className = "lb-count";
+      counter.setAttribute("aria-live", "polite");
+      box.append(counter);
+      show(index);
+      big.addEventListener("click", (e) => {
+        e.stopPropagation();
+        show(index + 1);
+      });
+    }
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
+      if (series && e.key === "ArrowRight") show(index + 1);
+      if (series && e.key === "ArrowLeft") show(index - 1);
     };
     const close = () => {
       box.classList.remove("open");
       setTimeout(() => box.remove(), 200);
       document.removeEventListener("keydown", onKey);
-      img.focus();
+      (series ? series[index] : img).focus();
     };
     box.addEventListener("click", close);
     document.addEventListener("keydown", onKey);
