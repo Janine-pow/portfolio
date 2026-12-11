@@ -676,3 +676,6 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--c-accent, var(--magenta-
 }
 @media (max-width: 480px) { .topbar .nav-wide { display: none; } }
 .about-grid .about-text.about-more { margin-top: 16px; font-size: 1rem; line-height: 1.6; }
+/* centre a lone painting in the last row */
+.paintings .gallery li.work:last-child:nth-child(3n+1) { grid-column: 2; }
+@media (max-width: 860px) { .paintings .gallery li.work:last-child:nth-child(3n+1) { grid-column: auto; } .paintings .gallery li.work:last-child:nth-child(odd) { grid-column: 1 / -1; } }
