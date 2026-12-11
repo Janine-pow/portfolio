@@ -50,7 +50,15 @@ for (const img of document.querySelectorAll<HTMLImageElement>(".case main img, .
     };
     if (series) {
       box.classList.add("series");
-      const button = (cls: string, label: string, text: string, go: () => void) => {
+      // Slide on top, controls underneath: back on the left, count in the middle, next on the right
+      const stage = document.createElement("div");
+      stage.className = "lb-stage";
+      const nav = document.createElement("div");
+      nav.className = "lb-nav";
+      stage.append(big, nav);
+      box.append(stage);
+      stage.addEventListener("click", (e) => e.stopPropagation());
+      const button = (cls: string, label: string, text: string, go: () => void, where: HTMLElement = nav) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = `lb-btn ${cls}`;
@@ -60,16 +68,16 @@ for (const img of document.querySelectorAll<HTMLImageElement>(".case main img, .
           e.stopPropagation();
           go();
         });
-        box.append(b);
+        where.append(b);
         return b;
       };
       button("lb-prev", "Previous slide", "←", () => show(index - 1));
-      button("lb-next", "Next slide", "→", () => show(index + 1));
-      button("lb-close", "Close", "×", () => close());
       counter = document.createElement("p");
       counter.className = "lb-count";
       counter.setAttribute("aria-live", "polite");
-      box.append(counter);
+      nav.append(counter);
+      button("lb-next", "Next slide", "→", () => show(index + 1));
+      button("lb-close", "Close", "×", () => close(), box);
       show(index);
       big.addEventListener("click", (e) => {
         e.stopPropagation();
