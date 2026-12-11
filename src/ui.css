@@ -107,8 +107,8 @@ html.clean .bgoals li { background: var(--c-accent-soft); }
 .tabpanel .tp { margin: 0 0 16px; font: 500 1.15rem/1.4 var(--body); color: var(--ink); }
 .tabpanel .out { margin: 14px 0 0; color: var(--ink-2); }
 
-.kpi { display: grid; gap: 10px; justify-items: start; justify-content: start; }
-.kpi-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+.kpi { display: grid; gap: 10px; justify-items: center; justify-content: center; }
+.kpi-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .kpi-row span { padding: 9px 14px; border-radius: 10px; font: 600 .9rem/1.2 var(--body); background: var(--c-accent-soft, #eee); color: var(--ink); }
 .kpi-row.top span { background: var(--c-accent, var(--accent-deep)); color: #fff; }
 .kpi-row.leaf span { background: #fff; border: 1px solid rgba(0, 0, 0, .1); font-weight: 500; color: var(--ink-2); }
