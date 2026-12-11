@@ -679,3 +679,4 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--c-accent, var(--magenta-
 /* centre a lone painting in the last row */
 .paintings .gallery li.work:last-child:nth-child(3n+1) { grid-column: 2; }
 @media (max-width: 860px) { .paintings .gallery li.work:last-child:nth-child(3n+1) { grid-column: auto; } .paintings .gallery li.work:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.label .desc { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,.08); color: #2a2522; }
