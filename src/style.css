@@ -706,3 +706,4 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--c-accent, var(--magenta-
 .lb-btn.lb-prev, .lb-btn.lb-next { position: static; }
 .lb-stage { display: flex; flex-direction: column; gap: 14px; max-width: 100%; }
 .lb-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.case .topbar { justify-content: flex-start; gap: 20px; }
