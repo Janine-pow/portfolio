@@ -675,3 +675,4 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--c-accent, var(--magenta-
   .tl.edu .tl-body { margin: 6px 0 0; padding: 14px 16px; }
 }
 @media (max-width: 480px) { .topbar .nav-wide { display: none; } }
+.about-grid .about-text.about-more { margin-top: 16px; font-size: 1rem; line-height: 1.6; }
