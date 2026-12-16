@@ -42,8 +42,9 @@ goes live (`.github/workflows/deploy.yml`).
   and adds its own rules.
 - `src/img/` holds the images (WebP), `src/img/paintings/` the paintings on the home page.
 - `src/zoom.ts` opens a screenshot or a painting large on click.
-- `src/fonts/` holds the four fonts (Anton, IBM Plex Sans and Mono, Mr Dafoe; SIL Open Font
-  License). The site serves them itself: no request leaves for Google.
+- `src/fonts/` holds the fonts: Satoshi (headings) and General Sans (text) from Fontshare (ITF Free
+  Font License), plus IBM Plex Mono, Anton and Mr Dafoe (SIL Open Font License). The site serves them
+  itself: no request leaves for Google or Fontshare.
 
 ## Worth keeping
 

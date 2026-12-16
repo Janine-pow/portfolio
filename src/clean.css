@@ -1,4 +1,4 @@
-/* The second design: "clean". White pages, one blue accent, one typeface (Plex Sans), thin lines,
+/* The second design: "clean". White pages, one blue accent, Satoshi for headings, General Sans for text, thin lines,
    no shadows, tilts, grain or sunsets. Everything is scoped to <html class="clean">, so the colorful
    design (style.css) is untouched when the class is off. The design switch itself is at the end. */
 
@@ -20,7 +20,8 @@ html.clean {
   --ink: var(--c-ink); --ink-2: var(--c-ink-2); --text: var(--c-ink); --muted: var(--c-ink-2);
   --line-dark: var(--c-line); --line-light: var(--c-line);
   --radius: 12px;
-  --display: var(--body); --script: var(--body);
+  --head: "Satoshi", var(--body); /* headings; text uses --body (General Sans) */
+  --display: var(--head); --script: var(--body);
   --grain: none;
 }
 /* The case studies set their own accent on <body>; the clean design keeps one. */
@@ -41,7 +42,7 @@ html.clean :is(.posters .poster:nth-child(n), .poster.wide, .gallery li:nth-chil
 /* ---------- Type: one family, weight instead of capitals ---------- */
 html.clean :is(h1, h2, h3, h4, h5, .h3, .playbook li, .flow .step, .pager a, .legend b, .kpi dd, .persona-name,
   .dive .num, .chart .big, .foot .claim, .brand-mark, .persona h4) {
-  font-family: var(--body); font-weight: 600; text-transform: none; letter-spacing: -.015em;
+  font-family: var(--head); font-weight: 600; text-transform: none; letter-spacing: -.015em;
 }
 html.clean .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.1; color: var(--c-ink); }
 html.clean .sec-head h2 em, html.clean .foot .claim em {
@@ -88,7 +89,7 @@ html.clean .hero { min-height: 0; background: var(--c-bg); color: var(--c-ink); 
 html.clean .hero-in { padding: clamp(72px, 12vw, 150px) 24px clamp(56px, 8vw, 96px); }
 html.clean .h1-big { font: 500 1rem/1 var(--body); letter-spacing: 0; text-transform: none; color: var(--c-ink-2); opacity: 1; }
 html.clean .h1-script {
-  font: 600 clamp(3.6rem, 9vw, 6.6rem)/1 var(--body); letter-spacing: -.045em; color: var(--c-ink); margin: 10px 0 0; padding: 0;
+  font: 600 clamp(3.6rem, 9vw, 6.6rem)/1 var(--head); letter-spacing: -.045em; color: var(--c-ink); margin: 10px 0 0; padding: 0;
 }
 html.clean .hero-copy .role { display: flex; align-items: center; gap: 14px; font: 500 clamp(1.5rem, 2.6vw, 2.1rem)/1.2 var(--body); letter-spacing: -.01em; text-transform: none; color: var(--c-ink-2); margin-top: 10px; }
 html.clean .hero-copy .role::before { content: ""; width: 36px; height: 3px; border-radius: 2px; background: var(--c-accent); }
