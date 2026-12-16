@@ -249,8 +249,12 @@ html.clean a.poster .poster-no { color: var(--c-accent); }
 
 /* Hero: soft warm glow centred behind the portrait, and a sunset ring around it */
 html.clean .home .hero { background: var(--c-bg); }
-html.clean .home .hero .portrait {
-  box-shadow: 0 0 140px 70px rgba(255, 154, 82, .14), 0 0 260px 140px rgba(255, 61, 139, .06);
+/* The glow is its own layer with equal insets on all sides, so it is centred on the portrait in every
+   browser (Safari drew the earlier big box-shadow off-centre). The middle stays clear for the ring. */
+html.clean .home .hero .portrait { position: relative; overflow: visible; box-shadow: none; isolation: isolate; }
+html.clean .home .hero .portrait::before {
+  content: ""; position: absolute; inset: -90%; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, transparent 35%, rgba(255, 154, 82, .16) 36.5%, rgba(255, 61, 139, .06) 66%, transparent 100%);
 }
 html.clean .portrait {
   padding: 4px; background: linear-gradient(140deg, #ffc94d 0%, #ff8a5b 45%, #d6336c 100%);
@@ -324,7 +328,6 @@ html.clean .panel-body > .compare { border: 0; border-radius: 0; }
 @media (max-width: 860px) {
   html.clean .hero-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; }
   html.clean .portrait { order: 0; margin: 0; align-self: start; margin-top: 18px; width: clamp(96px, 26vw, 200px); }
-  html.clean .home .hero .portrait { box-shadow: 0 0 60px 30px rgba(255, 154, 82, .14), 0 0 110px 60px rgba(255, 61, 139, .05); }
 }
 
 /* ===== One spacing scale for every page =====
