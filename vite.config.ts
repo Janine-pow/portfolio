@@ -3,7 +3,7 @@ import { defineConfig, type Plugin } from "vite";
 // Visitor counting with GoatCounter (no cookies, so no cookie banner needed).
 // Put the account name from goatcounter.com here, e.g. "janine-portfolio" for
 // https://janine-portfolio.goatcounter.com. Left empty, no script is added.
-const GOATCOUNTER_CODE = "";
+const GOATCOUNTER_CODE = "janine";
 
 // Adds the GoatCounter script to every page of the build (not to the dev server,
 // so local previews are never counted).
